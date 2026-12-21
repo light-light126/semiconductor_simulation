@@ -1,0 +1,41 @@
+# Cylindrical Si GAA nMOS - teaching example, classic drift-diffusion.
+# Coordinates in um. x = radius, y = distance from source.
+# Si diameter 16 nm, SiO2 2 nm, gate length 40 nm, S/D 20 nm each.
+go atlas
+
+mesh cylindrical
+
+# Axis, Si interior, Si/SiO2 boundary, outer oxide surface.
+x.mesh loc=0.0000 spac=0.0010
+x.mesh loc=0.0060 spac=0.0005
+x.mesh loc=0.0080 spac=0.0002
+x.mesh loc=0.0100 spac=0.0004
+
+# Refine at both junctions and at the two gate edges.
+y.mesh loc=0.000 spac=0.0020
+y.mesh loc=0.020 spac=0.0005
+y.mesh loc=0.040 spac=0.0015
+y.mesh loc=0.060 spac=0.0005
+y.mesh loc=0.080 spac=0.0020
+
+region num=1 material=silicon x.min=0 x.max=0.008
+region num=2 material=SiO2 x.min=0.008 x.max=0.010
+
+electrode name=source x.min=0 x.max=0.008 y.min=0 y.max=0
+electrode name=drain x.min=0 x.max=0.008 y.min=0.080 y.max=0.080
+electrode name=gate x.min=0.010 x.max=0.010 y.min=0.020 y.max=0.060
+
+# Background acceptors and abrupt n+ extensions. Density in cm^-3.
+doping uniform region=1 p.type conc=1e16
+doping uniform region=1 n.type conc=1e20 y.max=0.020
+doping uniform region=1 n.type conc=1e20 y.min=0.060
+contact name=gate workfun=4.55
+
+models conmob fldmob srh fermi bgn print
+method newton trap
+solve init
+save outf=gaa_stage1.str
+
+# Optional viewer in DeckBuild: uncomment the next line.
+# tonyplot gaa_stage1.str
+quit

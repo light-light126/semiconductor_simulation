@@ -52,14 +52,15 @@ impurity id=1 reg.id=3 imp=Phosphorus peak.value=1e20
 impurity id=1 reg.id=4 imp=Phosphorus peak.value=1e20
 impurity id=1 reg.id=6 imp=Boron peak.value=1e16
 impurity id=1 reg.id=7 imp=Arsenic peak.value=9e19
+# Region 6 already limits the lateral extent. Only specify the axial profile.
 impurity id=2 reg.id=6 imp=Arsenic peak.value=8e19 ref.value=2.9430355e19 \
-    x1=-0.008 x2=0.008 y1=-0.008 y2=0.008 z1=0 z2=0 \
+    z1=0 z2=0 \
     rolloff.z=both conc.func.z="Gaussian (Dist)" conc.param.z=0.004
 impurity id=3 reg.id=6 imp=Arsenic peak.value=9e19 ref.value=3.3109150e19 \
-    x1=-0.008 x2=0.008 y1=-0.008 y2=0.008 z1=0.052 z2=0.052 \
+    z1=0.052 z2=0.052 \
     rolloff.z=both conc.func.z="Gaussian (Dist)" conc.param.z=0.003
 impurity id=4 reg.id=6 imp=Boron peak.value=8e18 ref.value=2.9430355e18 \
-    x1=-0.008 x2=0.008 y1=-0.008 y2=0.008 z1=0.044 z2=0.044 \
+    z1=0.044 z2=0.044 \
     rolloff.z=both conc.func.z="Gaussian (Dist)" conc.param.z=0.006
 
 # Keep the original contour points and all material boundaries.

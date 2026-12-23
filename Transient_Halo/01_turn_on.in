@@ -1,0 +1,15 @@
+# 01_turn_on single wire 300 K, times in seconds
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300
+method newton trap dt.max=5e-13
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05 vstep=0.05 vfinal=1 name=drain
+log outf=01_turn_on.log
+solve vgate=0 tstep=1e-14 tstop=2e-12
+solve vgate=1 ramptime=2e-11 tstep=1e-14 tstop=4e-11
+log off
+quit

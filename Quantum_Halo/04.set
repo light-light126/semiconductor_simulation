@@ -1,0 +1,8 @@
+# TPCS version: 6
+select 1
+xygraph yaxis scale log
+xygraph xaxis "Gate Voltage" linear
+xygraph yaxis none
+xygraph yaxis "Drain Current" log
+range xaxis -0.5, 1.05 increment 0.2,4
+range yaxis -16, -3 increment 2,2

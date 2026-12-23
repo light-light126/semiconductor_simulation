@@ -1,0 +1,20 @@
+# 05_gamma08, x radial, y axial, 300 K
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print bqp.n bqp.qdir=1 bqp.nalpha=0.5 bqp.ngamma=0.8
+method block climit=1e-4 trap
+output con.band t.quantum
+solve init
+solve vgate=0 nocurrent
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+log outf=05_gamma08.log
+solve vgate=0
+solve vgate=0.025 vstep=0.025 vfinal=0.5 name=gate
+save outf=05_gamma08_mid.str
+solve vgate=0.525 vstep=0.025 vfinal=1 name=gate
+log off
+save outf=05_gamma08_on.str
+quit

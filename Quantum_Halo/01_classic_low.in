@@ -1,0 +1,20 @@
+# 01_classic_low, x radial, y axial, 300 K
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+output con.band
+solve init
+
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+log outf=01_classic_low.log
+solve vgate=0
+solve vgate=0.025 vstep=0.025 vfinal=0.5 name=gate
+save outf=01_classic_low_mid.str
+solve vgate=0.525 vstep=0.025 vfinal=1 name=gate
+log off
+save outf=01_classic_low_on.str
+quit

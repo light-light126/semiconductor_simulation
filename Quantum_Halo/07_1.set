@@ -1,0 +1,8 @@
+# TPCS version: 6
+select 1
+xygraph yaxis scale linear
+xygraph xaxis "Radius (nm)" linear
+xygraph yaxis none
+xygraph yaxis "Electron density (cm-3)" linear
+range xaxis 0, 8.3 increment 1,5
+range yaxis 0, 2.2e18 increment 5e17,5

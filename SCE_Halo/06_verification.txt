@@ -1,0 +1,17 @@
+VDS=0.05 V: SS=63.05857 mV/dec (8 points, R2=0.99998964); Vth=0.46657495 V
+VDS=1.00 V: SS=63.10121 mV/dec (7 points, R2=0.99999335); Vth=0.45161059 V
+DIBL=15.751950 mV/V
+Lg=20 nm: axial limits=20..40 nm, radial limits=10..18 nm, Vth=0.43819370 V
+Lg=30 nm: axial limits=20..50 nm, radial limits=10..18 nm, Vth=0.46174010 V
+Lg=40 nm: axial limits=20..60 nm, radial limits=10..18 nm, Vth=0.46657495 V
+Lg=60 nm: axial limits=20..80 nm, radial limits=10..18 nm, Vth=0.46786177 V
+Roll-off vs Lg=60 nm: 20 nm: 29.6681 mV, 30 nm: 6.1217 mV, 40 nm: 1.2868 mV, 60 nm: 0.0000 mV
+Saturation fit: gds=1.2120268e-06 S, I0=1.9180252e-05 A, lambda_eff=0.0631914 1/V, R2=0.9986167
+On-state cross-check: 2.03878479e-05 A
+05_off_vds005.str: Ioff=5.9800236e-15 A, axis barrier=0.659627 eV at 35.449 nm
+05_off_vds050.str: Ioff=8.0755306e-15 A, axis barrier=0.655492 eV at 35.449 nm
+05_off_vds100.str: Ioff=9.2537134e-15 A, axis barrier=0.651177 eV at 35.449 nm
+05_lg20_off_vds005.str: Ioff=1.3432585e-13 A, axis barrier=0.549656 eV at 30.000 nm
+05_lg20_off_vds050.str: Ioff=5.7754415e-13 A, axis barrier=0.500264 eV at 28.437 nm
+05_lg20_off_vds100.str: Ioff=1.8335381e-12 A, axis barrier=0.458240 eV at 28.437 nm
+All 41-point sweeps, terminal current balances and common bias points verified.

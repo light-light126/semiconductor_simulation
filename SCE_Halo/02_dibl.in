@@ -1,0 +1,15 @@
+# High-drain transfer on the same device as 01.
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+solve init
+solve vdrain=0.01
+solve vdrain=0.025 vstep=0.025 vfinal=0.10 name=drain
+solve vdrain=0.125 vstep=0.025 vfinal=1.00 name=drain
+log outf=02_idvg_vds100.log
+solve vgate=0
+solve vgate=0.025 vstep=0.025 vfinal=1.00 name=gate
+log off
+quit

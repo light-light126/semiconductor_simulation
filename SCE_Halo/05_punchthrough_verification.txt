@@ -1,0 +1,26 @@
+05_extended_lg10, VDS=0.050 V: Id=1.39823105e-10 A, axial barrier=+315.20002 meV at 25.000 nm
+05_extended_lg10, VDS=1.000 V: Id=9.11627385e-08 A, axial barrier=+120.18294 meV at 22.112 nm
+05_extended_lg10, VDS=2.000 V: Id=1.91628706e-06 A, axial barrier=+45.59885 meV at 20.000 nm
+05_extended_lg10, VDS=3.000 V: Id=6.15342342e-06 A, axial barrier=+15.27558 meV at 20.000 nm
+05_extended_lg10, VDS=4.000 V: Id=1.10673486e-05 A, axial barrier=-5.22778 meV at 19.000 nm
+05_extended_lg20, VDS=0.050 V: Id=1.34325846e-13 A, axial barrier=+549.65579 meV at 30.000 nm
+05_extended_lg20, VDS=1.000 V: Id=1.83353810e-12 A, axial barrier=+458.24006 meV at 28.437 nm
+05_extended_lg20, VDS=2.000 V: Id=1.16784897e-11 A, axial barrier=+393.71246 meV at 26.976 nm
+05_extended_lg20, VDS=3.000 V: Id=5.26942095e-11 A, axial barrier=+342.66872 meV at 25.610 nm
+05_extended_lg20, VDS=4.000 V: Id=1.91751411e-10 A, axial barrier=+300.82136 meV at 25.610 nm
+05_extended_lg40, VDS=0.050 V: Id=5.98002364e-15 A, axial barrier=+659.62716 meV at 35.449 nm
+05_extended_lg40, VDS=1.000 V: Id=9.25371339e-15 A, axial barrier=+651.17671 meV at 35.449 nm
+05_extended_lg40, VDS=2.000 V: Id=1.13436111e-14 A, axial barrier=+644.71637 meV at 34.025 nm
+05_extended_lg40, VDS=3.000 V: Id=1.35433340e-14 A, axial barrier=+638.83784 meV at 34.025 nm
+05_extended_lg40, VDS=4.000 V: Id=1.57091150e-14 A, axial barrier=+633.25159 meV at 34.025 nm
+05_refined_lg10, VDS=3.500 V: Id=8.57770613e-06 A, axial barrier=+3.11291 meV at 20.000 nm
+05_refined_lg10, VDS=3.600 V: Id=9.07200193e-06 A, axial barrier=+0.81434 meV at 20.000 nm
+05_refined_lg10, VDS=3.650 V: Id=9.31996633e-06 A, axial barrier=-0.32096 meV at 20.000 nm
+05_refined_lg10, VDS=3.700 V: Id=9.56841846e-06 A, axial barrier=-1.39442 meV at 19.000 nm
+05_refined_lg10, VDS=3.725 V: Id=9.69281516e-06 A, axial barrier=-1.72124 meV at 19.000 nm
+05_refined_lg10, VDS=3.750 V: Id=9.81731940e-06 A, axial barrier=-2.04664 meV at 19.000 nm
+05_refined_lg10, VDS=3.775 V: Id=9.94192668e-06 A, axial barrier=-2.37063 meV at 19.000 nm
+05_refined_lg10, VDS=3.800 V: Id=1.00666327e-05 A, axial barrier=-2.69326 meV at 19.000 nm
+05_refined_lg10, VDS=4.000 V: Id=1.10673486e-05 A, axial barrier=-5.22778 meV at 19.000 nm
+Barrier zero bracket: 3.600 to 3.650 V; linear interpolation: 3.6359 V
+Verified three 101-point sweeps, one 41-point fine sweep, terminal biases and current balances.

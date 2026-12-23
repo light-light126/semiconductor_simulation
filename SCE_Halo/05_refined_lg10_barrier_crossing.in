@@ -1,0 +1,33 @@
+# Resolve the source-referenced axial barrier crossing between VDS=3 and 4 V.
+go atlas
+mesh infile=05_extended_lg10_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+output con.band val.band e.field j.electron qfn
+solve init
+solve vdrain=0.025 vstep=0.025 vfinal=1.00 name=drain
+solve vdrain=1.05 vstep=0.05 vfinal=3.00 name=drain
+
+log outf=05_refined_lg10_idvd_vgs000.log
+solve vdrain=3.00
+solve vdrain=3.025 vstep=0.025 vfinal=3.50 name=drain
+save outf=05_refined_lg10_off_vds350.str
+solve vdrain=3.525 vstep=0.025 vfinal=3.60 name=drain
+save outf=05_refined_lg10_off_vds360.str
+solve vdrain=3.625 vstep=0.025 vfinal=3.65 name=drain
+save outf=05_refined_lg10_off_vds365.str
+solve vdrain=3.675 vstep=0.025 vfinal=3.70 name=drain
+save outf=05_refined_lg10_off_vds370.str
+solve vdrain=3.725
+save outf=05_refined_lg10_off_vds3725mV.str
+solve vdrain=3.75
+save outf=05_refined_lg10_off_vds375.str
+solve vdrain=3.775
+save outf=05_refined_lg10_off_vds3775mV.str
+solve vdrain=3.80
+save outf=05_refined_lg10_off_vds380.str
+solve vdrain=3.825 vstep=0.025 vfinal=4.00 name=drain
+save outf=05_refined_lg10_off_vds400.str
+log off
+quit

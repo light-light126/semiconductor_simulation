@@ -1,0 +1,15 @@
+# SS at VDS = 0.05 V, nominal Lg = 40 nm.
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+log outf=01_idvg_vds005.log
+solve vgate=0
+solve vgate=0.025 vstep=0.025 vfinal=1.00 name=gate
+log off
+quit

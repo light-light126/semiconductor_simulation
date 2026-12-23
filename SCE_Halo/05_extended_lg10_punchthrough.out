@@ -1,0 +1,2875 @@
+
+*** this is deckbuild version UNKNOWN ***
+
+# Expanded off-state drain sweep, nominal Lg = 10 nm.
+# VGS = 0 V, 300 K; use the baseline transport models to isolate electrostatics.
+# [A] Half of a vertical pillar on a p-(100) wafer, in microns.
+go athena
+
+
+
+                                  A T H E N A
+
+     Version: athena 5.21.2 (aka 5.22.3.R) (Fri Jul 12 14:21:19 PDT 2013)
+
+                            Copyright © 1984 - 2013
+
+                       Silvaco Inc. All rights reserved
+
+   We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+	==============================================================
+	 ATHENA                           :  Enabled
+	 SSUPREM4                         :  Enabled
+	   Monte Carlo Implant            :  Enabled
+	 ELITE                            :  Enabled
+	   Monte Carlo Etch & Deposit     :  Enabled
+	 OPTOLITH                         :  Enabled
+	==============================================================
+
+                      It is now Wed Dec 23 10:35:23 2026
+
+                       Executing on host: LAPTOP-KDHM363V
+
+
+Loading model file 'C:\Users\LENOVO\sedatools\lib\athena\5.22.3.R\common\athenamod'... done.
+ATHENA> line x loc=0.000 spac=0.0015
+ATHENA> line x loc=0.008 spac=0.0007
+ATHENA> line x loc=0.009 spac=0.001
+ATHENA> line x loc=0.018 spac=0.0015
+ATHENA> line x loc=0.045 spac=0.003
+ATHENA> line x loc=0.080 spac=0.004
+ATHENA> line y loc=0.000 spac=0.001
+ATHENA> line y loc=0.020 spac=0.001
+ATHENA> line y loc=0.0250 spac=0.002
+ATHENA> line y loc=0.0300 spac=0.0008
+ATHENA> line y loc=0.0310 spac=0.001
+ATHENA> line y loc=0.0320 spac=0.001
+ATHENA> line y loc=0.0430 spac=0.0015
+ATHENA> line y loc=0.0700 spac=0.004
+ATHENA> line y loc=0.1500 spac=0.014
+ATHENA> init silicon orientation=100 c.boron=1e16 two.d
+ATHENA> 
+ATHENA> # Fig.1: equivalent end of masked ICP etch and sacrificial thinning.
+ATHENA> # Nominal foot depth 32 nm. Confirm on the saved mesh.
+ATHENA> # The as-deposited field oxide occupies the top 2 nm at the foot.
+ATHENA> # Validate final radii again when changing the grid.
+ATHENA> etch silicon start x=0.009 y=-0.01
+ATHENA> etch continue x=0.009 y=0.0318
+ATHENA> etch continue x=0.10 y=0.0318
+ATHENA> etch done x=0.10 y=-0.01
+ATHENA> 
+ATHENA> # [B] Figs.2-3: final 2 nm conformal oxide, in-situ doped poly equivalent.
+ATHENA> # Deposition stands in for the final oxide (no thermal Si consumption).
+ATHENA> # 10 nm poly here, etched to an outer radius of 18 nm. In-situ P
+ATHENA> # replaces the thick film and 4-direction implant in the patent.
+ATHENA> deposit oxide thick=0.002 div=2
+ATHENA> deposit poly thick=0.010 div=4 c.phos=1e20
+ATHENA> etch poly right p1.x=0.018
+ATHENA> 
+ATHENA> # [C] Fig.4. Drain at the base, not on the back of the wafer.
+ATHENA> # Normal-incidence surrogate, not 4 azimuths. Time in min (0.1=6 s).
+ATHENA> deposit photoresist thick=0.035 div=3
+ATHENA> etch photoresist right p1.x=0.018
+ATHENA> # Gaussian floor implant, neglect channeling in this approximation.
+ATHENA> implant arsenic dose=1e15 energy=10 tilt=0 rotation=0 gauss
+ATHENA> strip photoresist
+ATHENA> method fermi compress
+ATHENA> diffuse time=0.1 temp=1000 nitrogen
+Solving time (hh:mm:ss.t)  00:00:00.0  + [1.e-05 sec]  [100.  %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [6.e-05 sec]  [612.6 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [6.e-05 sec]  [100.  %]  [np 1976] *
+Solving time (hh:mm:ss.t)  00:00:00.0  + [4.e-04 sec]  [708.1 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [4.e-04 sec]  [100.  %]  [np 1976] *
+Solving time (hh:mm:ss.t)  00:00:00.0  + [1.e-03 sec]  [360.2 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [1.e-03 sec]  [100.  %]  [np 1976] *
+Solving time (hh:mm:ss.t)  00:00:00.0  + [2.e-03 sec]  [191.2 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [2.e-03 sec]  [100.  %]  [np 1976] *
+Solving time (hh:mm:ss.t)  00:00:00.0  + [1.e-02 sec]  [570.8 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [3.e-02 sec]  [180.1 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [6.e-02 sec]  [217.9 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.1  + [0.102  sec]  [152.5 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.2  + [0.102  sec]  [100.  %]  [np 1976] *
+Solving time (hh:mm:ss.t)  00:00:00.3  + [0.2533 sec]  [248.2 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:00.5  + [0.2533 sec]  [100.  %]  [np 1976] *
+Solving time (hh:mm:ss.t)  00:00:00.8  + [0.3863 sec]  [152.5 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:01.2  + [0.3863 sec]  [100.  %]  [np 1976] *
+Solving time (hh:mm:ss.t)  00:00:01.6  + [1.019  sec]  [263.7 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:02.6  + [1.145  sec]  [112.4 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:03.7  + [1.5    sec]  [131.  %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:05.2  + [0.7284 sec]  [48.56 %]  [np 1976]  
+Solving time (hh:mm:ss.t)  00:00:06.0
+ATHENA> 
+ATHENA> # [D] Fig.5 equivalent. Recess the poly geometrically before oxide fill.
+ATHENA> # Avoids removing buried sidewall oxide with a global 'etch oxide above'.
+ATHENA> etch poly above p1.y=0.0198
+ATHENA> deposit oxide thick=0.075 div=12
+ATHENA> etch oxide above p1.y=-0.002
+ATHENA> 
+ATHENA> # [E] Fig.6: reduced B energy/dose for this scaled pillar; shallow As source.
+ATHENA> # The boron profile is distributed, not a fixed-length box.
+ATHENA> implant boron dose=6e13 energy=6 tilt=0 rotation=0 gauss
+ATHENA> implant arsenic dose=1e15 energy=4 tilt=0 rotation=0 pearson
+ATHENA> diffuse time=0.025 temp=950 nitrogen
+Solving time (hh:mm:ss.t)  00:00:00.0  + [1.e-05 sec]  [100.  %]  [np 1967]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [2.e-04 sec]  [2475  %]  [np 1967]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [2.e-04 sec]  [100.  %]  [np 1967] *
+Solving time (hh:mm:ss.t)  00:00:00.0  + [4.e-04 sec]  [200.  %]  [np 1967]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [6.e-03 sec]  [1263  %]  [np 1967]  
+Solving time (hh:mm:ss.t)  00:00:00.0  + [6.e-03 sec]  [100.  %]  [np 1967] *
+Solving time (hh:mm:ss.t)  00:00:00.0  + [0.1243 sec]  [1989  %]  [np 1967]  
+Solving time (hh:mm:ss.t)  00:00:00.1  + [0.2466 sec]  [198.4 %]  [np 1967] *
+Solving time (hh:mm:ss.t)  00:00:00.3  + [0.2598 sec]  [105.4 %]  [np 1967] *
+Solving time (hh:mm:ss.t)  00:00:00.6  + [0.375  sec]  [144.3 %]  [np 1967]  
+Solving time (hh:mm:ss.t)  00:00:01.0  + [0.375  sec]  [100.  %]  [np 1967]  
+Solving time (hh:mm:ss.t)  00:00:01.3  + [0.1057 sec]  [28.2  %]  [np 1967]  
+Solving time (hh:mm:ss.t)  00:00:01.5
+ATHENA> 
+ATHENA> # [F] Figs.7-8: oxide cap, windows, metal source and outer drain.
+ATHENA> deposit oxide thick=0.008 div=2
+ATHENA> etch oxide above p1.y=0.000
+ATHENA> etch oxide right p1.x=0.045
+ATHENA> deposit aluminum thick=0.006 div=2
+ATHENA> etch aluminum start x=0.007 y=-0.05
+ATHENA> etch continue x=0.007 y=0.0500
+ATHENA> etch continue x=0.055 y=0.0500
+ATHENA> etch done x=0.055 y=-0.05
+ATHENA> # Gate lead is an ideal contact to the poly sleeve. No separate via.
+ATHENA> electrode name=source x=0.003
+
+Note:   Material at chosen location is aluminum. Electrode is set 
+	for this region. Location is x = 0.003000
+
+
+ATHENA> electrode name=gate x=0.014 y=0.0230
+
+Note:   Material at chosen location is polysilicon. Electrode is 
+	set for this region. Location is x = 0.014000
+
+
+ATHENA> electrode name=drain x=0.065
+
+Note:   Material at chosen location is aluminum. Electrode is set 
+	for this region. Location is x = 0.065000
+
+
+ATHENA> structure outfile=07_lg10_process.str
+ATHENA> 
+ATHENA> quit
+go atlas
+
+
+                                   A T L A S
+
+            Version:  atlas 5.32.1.R (Fri Jun 18 07:51:00 PDT 2021)
+
+                           Copyright (c) 1984 - 2021
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : not licensed
+
+                  BLAZE BUNDLE                    : not licensed
+
+                  TFT BUNDLE                      : not licensed
+
+                  ORGANIC BUNDLE                  : not licensed
+
+                  DEVICE3D BUNDLE                 : not licensed
+
+                  TFT3D BUNDLE                    : not licensed
+
+               ======================================================
+
+                           Wed Dec 23 10:35:31 2026
+
+                       Executing on host: LAPTOP-KDHM363V
+                     Current SFLM Server: 127.0.0.1:3162/
+
+
+
+ATLAS> mesh infile='07_lg10_process.str'
+	####################################################
+	######                                        ######
+	######           Running on 1 CPU             ######
+	######           24 CPUs available            ######
+	######                                        ######
+	####################################################
+
+Reading MASTER format file 07_lg10_process.str from ATHENA.
+ Read 1901 nodes.
+ Read 3620 triangles.
+ Read 5 regions.
+ Read 3 electrodes.
+ 4115070 net bytes allocated during read.
+
+Electrode bias information:
+ V(  source  ) =  0.000000E+00
+ V(   gate   ) =  0.000000E+00
+ V(  drain   ) =  0.000000E+00
+
+Electrode geometry information: 
+ No.  Name       x.min      x.max      y.min      y.max
+   1 source      0.000E+00  6.599E-03 -6.000E-03  0.000E+00
+   2 gate        1.000E-02  1.800E-02  2.000E-02  3.000E-02
+   3 drain       5.500E-02  8.000E-02  2.600E-02  3.200E-02
+ATLAS> mesh infile=07_lg10_process.str cylindrical
+
+Mesh
+ Type:               non-cylindrical
+ Total grid points:  1901
+ Total triangles  :  3620
+ Obtuse triangles :  34  (0.939227 %)
+
+Reading MASTER format file 07_lg10_process.str from ATHENA.
+ Read 1901 nodes.
+ Read 3620 triangles.
+ Read 5 regions.
+ Read 3 electrodes.
+ 599357 net bytes allocated during read.
+
+Electrode bias information:
+ V(  source  ) =  0.000000E+00
+ V(   gate   ) =  0.000000E+00
+ V(  drain   ) =  0.000000E+00
+
+Electrode geometry information: 
+ No.  Name       x.min      x.max      y.min      y.max
+   1 source      0.000E+00  6.599E-03 -6.000E-03  0.000E+00
+   2 gate        1.000E-02  1.800E-02  2.000E-02  3.000E-02
+   3 drain       5.500E-02  8.000E-02  2.600E-02  3.200E-02
+ATLAS> contact name=gate workfun=4.55
+
+Mesh
+ Type:               cylindrical
+ Total grid points:  1901
+ Total triangles  :  3620
+ Obtuse triangles :  68  (1.87845 %)
+ATLAS> models conmob fldmob srh fermi bgn temp=300 print
+ATLAS> method newton trap
+
+
+CONSTANTS:
+ Boltzmann's constant  = 1.38066e-023 J/K
+ Elementary charge     = 1.60219e-019 C
+ Permitivity in vacuum = 8.85419e-014 F/cm
+ Temperature           = 300 K
+ Thermal voltage       = 0.025852 V
+
+REGIONAL MATERIAL PARAMETERS:
+ Region       :        1         2         3         4         5   
+ Material     :    Silicon      SiO2 Polysilicon  Aluminum  Aluminum 
+ Type         :    semicond. insulator   metal     metal     metal  
+
+ Average Composition Fraction 
+ X-composition:         0         0         0         0         0 
+ Y-composition:         0         0         0         0         0 
+
+ Band Parameters
+ Epsilon      :      11.8       3.9                               
+ Eg (eV)      :      1.08         9                               
+ Chi (eV)     :      4.17       0.9                               
+ Nc (per cc)  :  2.8e+019                                         
+ Nv (per cc)  : 1.04e+019                                         
+ ni (per cc)  : 1.45e+010                                         
+
+ Bandgap Temperature Dependent Parameters 
+ eg300 (eV)   :      1.08                                         
+ egalpha(eV/K):  0.000473                                         
+ egbeta (K)   :       636                                         
+
+ Bandgap Narrowing Parameters 
+ bgn.e (eV)   :     0.009                                         
+ bgn.n (/cc)  :    1e+017                                         
+ bgn.c        :       0.5                                         
+ ubgn.b       :  3.1e+012                                         
+ ubgn.c       :  3.9e-005                                         
+ bgn.shnk.me  :     0.321                                         
+ bgn.shnk.mh  :     0.346                                         
+ bgn.shnk.eps :      11.7                                         
+ bgn.shnk.ge  :        12                                         
+ bgn.shnk.gh  :         4                                         
+ bgn.lind.anc :   0.00974                                         
+ bgn.lind.bnc :   0.00139                                         
+ bgn.lind.anv :    0.0127                                         
+ bgn.lind.bnv :    0.0014                                         
+ bgn.lind.apc :    0.0114                                         
+ bgn.lind.bpc :   0.00205                                         
+ bgn.lind.apv :    0.0111                                         
+ bgn.lind.bpv :   0.00206                                         
+ bgn.lind.cpv :         0                                         
+ bgn.lind.nd  :    1e+018                                         
+ bgn.lind.na  :    1e+018                                         
+
+ Effective Richardson Constants
+ An*          :       110                                         
+ Ap*          :        30                                         
+
+ Recombination Parameters
+ taun0        :    1e-007                                         
+ taup0        :    1e-007                                         
+ etrap        :         0                                         
+ lt.taun      :         0                                         
+ lt.taup      :         0                                         
+ augn         :  2.8e-031                                         
+ augp         :  9.9e-032                                         
+ augkn        :         0                                         
+ augkp        :         0                                         
+ copt         :         0                                         
+
+ Band-to-band tunneling Parameters
+ mass.tunnel  :      0.25                                         
+ me.tunnel    :     0.322                                         
+ mh.tunnel    :     0.549                                         
+
+ Thermal Velocities
+ vn (cm/s)    : 1.08e+007                                         
+ vp (cm/s)    :  1.3e+007                                         
+
+ Saturation Velocities
+ vsatn (cm/s) : 1.03e+007                                         
+ vsatp (cm/s) : 1.03e+007                                         
+
+ Piezoelectric Parameters
+ e33 (C/m^2)  :         0                                         
+ e31 (C/m^2)  :         0                                         
+ Psp (C/m^2)  :         0                                         
+ Alattice (Ã…) :      5.43         0                               
+
+REGIONAL MODEL FLAGS:
+ Region:          1    2    3    4    5 
+ SRH              T                      
+ consrh           F                      
+ klasrh           F                      
+ schsrh           F                      
+ Auger            F                      
+ klaaug           F                      
+ picaug           F                      
+ hnsaug           F                      
+ auggen           F                      
+ kerraug          F                      
+ richteraug       F                      
+ optr             F                      
+ optr.gb          F                      
+ bgn(std/kla)     T                      
+ ubgn             F                      
+ bgn.alamo        F                      
+ bgn.bennett      F                      
+ bgn.schenk       F                      
+ bgn.lind         F                      
+ bgn.persson      F                      
+ incomplete       F                      
+ inc.two_level    F                      
+ inc.ion          F                      
+ ioniz            F                      
+ inc.cryo         F                      
+ bbt              F                      
+ bbtauto          F                      
+ bbthurkx         F                      
+ bbtkane          F                      
+ bbtschenk        F                      
+ bbtheigl         F                      
+ bbtnonlocal      F                      
+ tat(local)       F                      
+ tatnonlocal      F                      
+ tat(coulombic)   F                      
+ impact           F                      
+ Boltzmann        F                      
+ Fermi-Dirac      T                      
+ cubic35          F                      
+
+Gain and Rsp scaling
+  Gain scale factor  :         1         1 
+  Rsp scale factor   :         1         1 
+
+
+REGIONAL MOBILITY MODEL SUMMARY:
+
+  Region #1:
+
+    Model for Electrons:
+
+      Concentration Dependent Mobility
+      @ Temperature =     300 Kelvin 
+      Using built-in model (refer to manual).
+
+      Parallel Field Dependent Mobility
+        Using parallel field model.
+          Using built-in Silicon model for Vsat.
+          alpha = 2.4e+007
+          theta = 0.8
+          tnom = 600
+          beta (@300K) = 2
+
+
+    Model for Holes:
+
+      Concentration Dependent Mobility
+      @ Temperature =     300 Kelvin 
+      Using built-in model (refer to manual).
+
+      Parallel Field Dependent Mobility
+        Using parallel field model.
+          Using built-in Silicon model for Vsat.
+          alpha = 2.4e+007
+          theta = 0.8
+          tnom = 600
+          beta (@300K) = 1
+
+
+
+Contacts:
+Name         Num  Work fn    Resist.    Capacit.   Induct.
+                   (eV)      (Ohms)     (Farads)   (Henries)
+source        1     0.000   0.000E+00  0.000E+00  0.000E+00
+gate          2     4.550   0.000E+00  0.000E+00  0.000E+00
+drain         3     0.000   0.000E+00  0.000E+00  0.000E+00
+  
+ATLAS> output con.band val.band e.field j.electron qfn
+ATLAS> solve init
+
+Starting module:   SPISCES                        
+
+
+Obtaining static solution:
+
+
+init           psi    psi 
+direct          x     rhs 
+   i    j  m  -5.00* -26.0*
+---------------------------
+   1    1  G  -0.903 -16.25
+   1    2  G  -0.855 -16.32
+   1    3  G  -0.789 -16.30
+   1    4  G  -0.712 -16.33
+   1    5  G  -0.619 -16.43
+   1    6  G  -0.499 -16.56
+   1    7  G  -0.333 -16.73
+   1    8  G  -0.142 -17.02
+   1    9  G  -0.076 -17.37
+   1   10  G  -0.211 -18.65
+   1   11  G  -1.204 -20.12
+   1   12  G  -2.691 -21.76
+   1   13  G  -5.76* -24.83
+  
+ATLAS> log outf=07_lg10_idvd_vgs000.log
+ATLAS> solve vdrain=0
+
+Obtaining static solution:
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -11.4* -11.4* -9.40* -31.9* -16.60 -29.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.793e-019 -3.346e-028 -1.793e-019 -1.793e-019
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          0.000e+000  3.952e-018 -6.645e-026  3.952e-018  3.952e-018
+Total                                                          3.773e-018
+
+Time for bias point:   0.08 sec. 
+Total time:            2.12 sec. 
+  
+ATLAS> solve vdrain=0.025 vstep=0.025 vfinal=0.05 name=drain
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.025       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.257 -0.008 -5.93* -24.32 -2.147 -17.5*
+   2       N   0.127  1.226 -5.89* -29.9* -2.307 -18.3*
+   3       N  -0.230 -0.925 -6.15* -31.6* -3.000 -18.3*
+   4       N  -1.039 -1.141 -7.53* -31.9* -5.088 -20.2*
+   5       N  -3.130 -2.973 -8.36* -31.9* -10.05 -23.6*
+   6       N  -8.05* -7.35* -11.7* -31.8* -16.32 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -8.011e-011 -1.747e-025 -8.011e-011 -8.011e-011
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.500e-002  8.011e-011  3.460e-024  8.011e-011  8.011e-011
+Total                                                         -4.561e-018
+
+Time for bias point:   0.33 sec. 
+Total time:            2.50 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.05        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.336 -0.708 -6.32* -31.8* -9.975 -20.4*
+   2       N  -5.68* -4.360 -7.59* -31.8* -16.50 -25.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.398e-010 -4.163e-025 -1.398e-010 -1.398e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.000e-002  1.398e-010  7.587e-024  1.398e-010  1.398e-010
+Total                                                          9.109e-018
+
+Time for bias point:   0.12 sec. 
+Total time:            2.62 sec. 
+  
+ATLAS> save outf=07_lg10_off_vds005.str
+
+MASTER format file written to 07_lg10_off_vds005.str at Wed Dec 23 10:35:34 2026
+
+ATLAS> solve vdrain=0.075 vstep=0.025 vfinal=1.00 name=drain
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.075       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.349 -0.786 -6.35* -31.9* -9.985 -20.4*
+   2       N  -5.72* -4.500 -7.72* -31.8* -16.58 -25.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.943e-010 -6.925e-025 -1.943e-010 -1.943e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          7.500e-002  1.943e-010  1.094e-023  1.943e-010  1.943e-010
+Total                                                         -1.512e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            3.23 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.1         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.362 -0.795 -6.50* -31.8* -9.996 -20.6*
+   2       N  -5.75* -4.497 -7.93* -31.7* -16.37 -25.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.520e-010 -9.783e-025 -2.520e-010 -2.520e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.000e-001  2.520e-010  1.308e-023  2.520e-010  2.520e-010
+Total                                                         -1.918e-018
+
+Time for bias point:   0.19 sec. 
+Total time:            3.43 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.125       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.376 -0.868 -6.72* -31.6* -10.01 -20.8*
+   2       N  -5.79* -4.544 -8.19* -31.6* -16.55 -25.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.181e-010 -1.269e-024 -3.181e-010 -3.181e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.250e-001  3.181e-010  1.427e-023  3.181e-010  3.181e-010
+Total                                                         -4.852e-018
+
+Time for bias point:   0.13 sec. 
+Total time:            3.57 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.15        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.390 -0.881 -6.99* -31.8* -10.02 -21.1*
+   2       N  -5.82* -4.602 -8.42* -31.6* -16.45 -26.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.966e-010 -1.574e-024 -3.966e-010 -3.966e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.500e-001  3.966e-010  1.490e-023  3.966e-010  3.966e-010
+Total                                                          2.982e-017
+
+Time for bias point:   0.15 sec. 
+Total time:            3.72 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.175       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.405 -0.942 -7.27* -31.7* -10.03 -21.4*
+   2       N  -5.84* -4.646 -8.64* -31.6* -16.57 -26.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.910e-010 -1.904e-024 -4.910e-010 -4.910e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.750e-001  4.910e-010  1.523e-023  4.910e-010  4.910e-010
+Total                                                         -1.965e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            3.85 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.2         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.417 -0.972 -7.55* -31.7* -10.04 -21.7*
+   2       N  -5.86* -4.762 -8.85* -31.6* -16.28 -26.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.049e-010 -2.271e-024 -6.049e-010 -6.049e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.000e-001  6.049e-010  1.542e-023  6.049e-010  6.049e-010
+Total                                                          7.315e-018
+
+Time for bias point:   0.14 sec. 
+Total time:            4.00 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.225       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.427 -0.987 -7.83* -31.7* -10.05 -22.1*
+   2       N  -5.89* -4.934 -9.04* -31.7* -16.48 -26.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -7.422e-010 -2.688e-024 -7.422e-010 -7.422e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.250e-001  7.422e-010  1.555e-023  7.422e-010  7.422e-010
+Total                                                          4.721e-018
+
+Time for bias point:   0.12 sec. 
+Total time:            4.13 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.25        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.437 -1.010 -8.11* -31.6* -10.06 -22.4*
+   2       N  -5.91* -4.999 -9.23* -31.6* -16.40 -27.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.073e-010 -3.164e-024 -9.073e-010 -9.073e-010
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.500e-001  9.073e-010  1.565e-023  9.073e-010  9.073e-010
+Total                                                         -5.372e-018
+
+Time for bias point:   0.15 sec. 
+Total time:            4.28 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.275       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.447 -1.086 -8.34* -31.6* -10.07 -22.6*
+   2       N  -5.92* -5.11* -9.42* -31.7* -16.45 -27.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.105e-009 -3.711e-024 -1.105e-009 -1.105e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.750e-001  1.105e-009  1.573e-023  1.105e-009  1.105e-009
+Total                                                          1.449e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            4.41 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.3         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.457 -1.107 -8.49* -31.6* -10.08 -22.8*
+   2       N  -5.93* -5.23* -9.59* -31.6* -16.45 -27.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.342e-009 -4.340e-024 -1.342e-009 -1.342e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.000e-001  1.342e-009  1.581e-023  1.342e-009  1.342e-009
+Total                                                          8.821e-018
+
+Time for bias point:   0.16 sec. 
+Total time:            4.58 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.325       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.468 -1.128 -8.50* -31.7* -10.09 -22.9*
+   2       N  -5.94* -5.25* -9.76* -31.5* -16.33 -27.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.623e-009 -5.061e-024 -1.623e-009 -1.623e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.250e-001  1.623e-009  1.589e-023  1.623e-009  1.623e-009
+Total                                                         -3.413e-018
+
+Time for bias point:   0.12 sec. 
+Total time:            4.70 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.35        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.478 -1.154 -8.43* -31.5* -10.10 -22.8*
+   2       N  -5.95* -5.27* -9.90* -31.4* -16.13 -27.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.957e-009 -5.885e-024 -1.957e-009 -1.957e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.500e-001  1.957e-009  1.597e-023  1.957e-009  1.957e-009
+Total                                                         -5.006e-017
+
+Time for bias point:   0.15 sec. 
+Total time:            4.85 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.375       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.486 -1.160 -8.33* -31.4* -10.12 -22.7*
+   2       N  -5.96* -5.29* -9.99* -31.5* -16.30 -28.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.350e-009 -6.823e-024 -2.350e-009 -2.350e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.750e-001  2.350e-009  1.605e-023  2.350e-009  2.350e-009
+Total                                                          2.077e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            4.98 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.4         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.487 -1.174 -8.24* -31.5* -10.13 -22.7*
+   2       N  -5.97* -5.31* -10.0* -31.6* -16.20 -28.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.814e-009 -7.885e-024 -2.814e-009 -2.814e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          4.000e-001  2.814e-009  1.612e-023  2.814e-009  2.814e-009
+Total                                                         -2.002e-017
+
+Time for bias point:   0.16 sec. 
+Total time:            5.15 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.425       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.489 -1.189 -8.16* -31.5* -10.15 -22.6*
+   2       N  -5.99* -5.33* -10.1* -31.5* -16.25 -28.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.357e-009 -9.079e-024 -3.357e-009 -3.357e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          4.250e-001  3.357e-009  1.620e-023  3.357e-009  3.357e-009
+Total                                                          7.586e-018
+
+Time for bias point:   0.13 sec. 
+Total time:            5.28 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.45        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.492 -1.205 -8.10* -31.3* -10.16 -22.6*
+   2       N  -6.00* -5.35* -10.2* -31.4* -16.22 -28.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.992e-009 -1.041e-023 -3.992e-009 -3.992e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          4.500e-001  3.992e-009  1.628e-023  3.992e-009  3.992e-009
+Total                                                         -3.310e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            5.45 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.475       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.497 -1.273 -8.06* -31.4* -10.17 -22.5*
+   2       N  -6.00* -5.36* -10.4* -31.5* -16.10 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.731e-009 -1.190e-023 -4.731e-009 -4.731e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          4.750e-001  4.731e-009  1.635e-023  4.731e-009  4.731e-009
+Total                                                          2.310e-017
+
+Time for bias point:   0.17 sec. 
+Total time:            5.63 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.5         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.503 -1.305 -8.02* -31.4* -10.17 -22.5*
+   2       N  -6.01* -5.36* -10.5* -31.5* -16.29 -28.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -5.589e-009 -1.353e-023 -5.589e-009 -5.589e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.000e-001  5.589e-009  1.643e-023  5.589e-009  5.589e-009
+Total                                                         -3.992e-018
+
+Time for bias point:   0.12 sec. 
+Total time:            5.75 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.525       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.509 -1.344 -8.00* -31.4* -10.17 -22.5*
+   2       N  -6.02* -5.36* -10.7* -31.3* -16.14 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.583e-009 -1.532e-023 -6.583e-009 -6.583e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.250e-001  6.583e-009  1.650e-023  6.583e-009  6.583e-009
+Total                                                         -1.340e-017
+
+Time for bias point:   0.18 sec. 
+Total time:            5.93 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.55        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.514 -1.384 -7.97* -31.4* -10.17 -22.5*
+   2       N  -6.03* -5.37* -10.8* -31.4* -16.24 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -7.731e-009 -1.728e-023 -7.731e-009 -7.731e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.500e-001  7.731e-009  1.658e-023  7.731e-009  7.731e-009
+Total                                                          1.624e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            6.07 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.575       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.521 -1.350 -7.95* -31.3* -10.18 -22.5*
+   2       N  -6.04* -5.38* -11.0* -31.4* -16.34 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.054e-009 -1.938e-023 -9.054e-009 -9.054e-009
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.750e-001  9.054e-009  1.665e-023  9.054e-009  9.054e-009
+Total                                                          8.540e-018
+
+Time for bias point:   0.17 sec. 
+Total time:            6.24 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.6         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.524 -1.358 -7.94* -31.4* -10.18 -22.5*
+   2       N  -6.05* -5.39* -11.1* -31.4* -16.21 -29.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.058e-008 -2.165e-023 -1.058e-008 -1.058e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          6.000e-001  1.058e-008  1.672e-023  1.058e-008  1.058e-008
+Total                                                          1.008e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            6.36 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.625       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.529 -1.407 -7.93* -31.4* -10.18 -22.5*
+   2       N  -6.07* -5.40* -11.3* -31.4* -16.25 -29.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.232e-008 -2.405e-023 -1.232e-008 -1.232e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          6.250e-001  1.232e-008  1.679e-023  1.232e-008  1.232e-008
+Total                                                          2.038e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            6.50 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.65        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.536 -1.459 -7.93* -31.4* -10.19 -22.5*
+   2       N  -6.08* -5.42* -11.4* -31.4* -16.26 -29.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.432e-008 -2.659e-023 -1.432e-008 -1.432e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          6.500e-001  1.432e-008  1.686e-023  1.432e-008  1.432e-008
+Total                                                          5.643e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            6.63 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.675       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.538 -1.413 -7.94* -31.3* -10.19 -22.5*
+   2       N  -6.10* -5.44* -11.5* -31.3* -16.30 -29.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.660e-008 -2.925e-023 -1.660e-008 -1.660e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          6.750e-001  1.660e-008  1.693e-023  1.660e-008  1.660e-008
+Total                                                         -8.811e-018
+
+Time for bias point:   0.12 sec. 
+Total time:            6.80 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.7         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.541 -1.403 -7.94* -31.4* -10.20 -22.5*
+   2       N  -6.11* -5.46* -11.6* -31.3* -16.33 -29.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.919e-008 -3.202e-023 -1.919e-008 -1.919e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          7.000e-001  1.919e-008  1.700e-023  1.919e-008  1.919e-008
+Total                                                          1.492e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            6.94 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.725       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.545 -1.432 -7.96* -31.4* -10.20 -22.6*
+   2       N  -6.13* -5.48* -11.8* -31.4* -16.31 -29.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.214e-008 -3.487e-023 -2.214e-008 -2.214e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          7.250e-001  2.214e-008  1.706e-023  2.214e-008  2.214e-008
+Total                                                         -1.391e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            7.08 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.75        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.553 -1.497 -7.98* -31.2* -10.20 -22.6*
+   2       N  -6.14* -5.49* -12.0* -31.3* -16.09 -30.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.549e-008 -3.779e-023 -2.549e-008 -2.549e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          7.500e-001  2.549e-008  1.713e-023  2.549e-008  2.549e-008
+Total                                                         -8.746e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            7.22 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.775       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.556 -1.476 -8.00* -31.1* -10.21 -22.6*
+   2       N  -6.15* -5.51* -12.1* -31.3* -16.05 -30.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.927e-008 -4.075e-023 -2.927e-008 -2.927e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          7.750e-001  2.927e-008  1.719e-023  2.927e-008  2.927e-008
+Total                                                          1.055e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            7.38 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.8         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.557 -1.463 -8.02* -31.2* -10.20 -22.7*
+   2       N  -6.16* -5.51* -12.1* -31.2* -16.14 -30.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.353e-008 -4.373e-023 -3.353e-008 -3.353e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          8.000e-001  3.353e-008  1.725e-023  3.353e-008  3.353e-008
+Total                                                         -1.094e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            7.51 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.825       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.560 -1.484 -8.05* -31.2* -10.18 -22.7*
+   2       N  -6.15* -5.52* -12.0* -31.1* -15.97 -30.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.832e-008 -4.671e-023 -3.832e-008 -3.832e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          8.250e-001  3.832e-008  1.731e-023  3.832e-008  3.832e-008
+Total                                                         -5.874e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            7.64 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.85        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.567 -1.537 -8.08* -31.3* -10.17 -22.8*
+   2       N  -6.14* -5.54* -11.9* -31.2* -15.97 -30.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.368e-008 -4.968e-023 -4.368e-008 -4.368e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          8.500e-001  4.368e-008  1.737e-023  4.368e-008  4.368e-008
+Total                                                         -1.248e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            7.77 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.875       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.576 -1.560 -8.12* -31.1* -10.17 -22.8*
+   2       N  -6.14* -5.54* -11.9* -31.1* -16.07 -29.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.968e-008 -5.260e-023 -4.968e-008 -4.968e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          8.750e-001  4.968e-008  1.742e-023  4.968e-008  4.968e-008
+Total                                                         -8.737e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            7.91 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.9         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.579 -1.559 -8.16* -31.2* -10.18 -22.9*
+   2       N  -6.13* -5.55* -11.8* -31.0* -16.01 -29.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -5.637e-008 -5.547e-023 -5.637e-008 -5.637e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          9.000e-001  5.637e-008  1.748e-023  5.637e-008  5.637e-008
+Total                                                          7.136e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            8.04 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.925       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.580 -1.543 -8.21* -31.2* -10.21 -22.9*
+   2       N  -6.13* -5.56* -11.8* -31.2* -15.94 -30.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.380e-008 -5.826e-023 -6.380e-008 -6.380e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          9.250e-001  6.380e-008  1.753e-023  6.380e-008  6.380e-008
+Total                                                         -2.601e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            8.19 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.95        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.585 -1.556 -8.26* -31.2* -10.19 -23.0*
+   2       N  -6.12* -5.57* -11.8* -31.1* -16.00 -30.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -7.203e-008 -6.097e-023 -7.203e-008 -7.203e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          9.500e-001  7.203e-008  1.758e-023  7.203e-008  7.203e-008
+Total                                                          1.109e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            8.32 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.975       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.592 -1.597 -8.32* -31.1* -10.17 -23.0*
+   2       N  -6.12* -5.58* -11.9* -31.2* -16.06 -29.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -8.113e-008 -6.358e-023 -8.113e-008 -8.113e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          9.750e-001  8.113e-008  1.763e-023  8.113e-008  8.113e-008
+Total                                                          1.498e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            8.48 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1           
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.591 -1.663 -8.38* -31.3* -10.16 -23.1*
+   2       N  -6.12* -5.59* -11.9* -31.1* -16.03 -30.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.116e-008 -6.609e-023 -9.116e-008 -9.116e-008
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.000e+000  9.116e-008  1.768e-023  9.116e-008  9.116e-008
+Total                                                         -4.942e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            8.61 sec. 
+  
+ATLAS> save outf=07_lg10_off_vds100.str
+
+MASTER format file written to 07_lg10_off_vds100.str at Wed Dec 23 10:35:40 2026
+
+ATLAS> solve vdrain=1.05 vstep=0.05 vfinal=2.00 name=drain
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.05        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.110 -1.162 -8.00* -31.1* -9.229 -22.3*
+   2       N  -5.18* -4.635 -11.0* -31.2* -15.21 -28.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.143e-007 -7.077e-023 -1.143e-007 -1.143e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.050e+000  1.143e-007  1.777e-023  1.143e-007  1.143e-007
+Total                                                          1.761e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            9.22 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.1         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.982 -1.058 -8.00* -31.1* -9.032 -22.1*
+   2       N  -4.935 -4.363 -10.9* -31.2* -14.76 -28.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.420e-007 -7.499e-023 -1.420e-007 -1.420e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.100e+000  1.420e-007  1.785e-023  1.420e-007  1.420e-007
+Total                                                          4.871e-017
+
+Time for bias point:   0.15 sec. 
+Total time:            9.38 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.15        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.980 -1.165 -8.15* -31.0* -9.123 -22.3*
+   2       N  -4.944 -4.333 -11.0* -31.1* -14.85 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.750e-007 -7.876e-023 -1.750e-007 -1.750e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.150e+000  1.750e-007  1.794e-023  1.750e-007  1.750e-007
+Total                                                         -2.034e-017
+
+Time for bias point:   0.13 sec. 
+Total time:            9.52 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.2         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.980 -1.151 -8.26* -31.1* -9.106 -22.4*
+   2       N  -4.956 -4.314 -11.1* -31.2* -14.97 -28.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.137e-007 -8.210e-023 -2.137e-007 -2.137e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.200e+000  2.137e-007  1.801e-023  2.137e-007  2.137e-007
+Total                                                         -7.750e-017
+
+Time for bias point:   0.14 sec. 
+Total time:            9.66 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.25        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.983 -1.071 -8.39* -31.2* -9.100 -22.6*
+   2       N  -4.941 -4.308 -11.3* -31.0* -14.94 -28.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.590e-007 -8.504e-023 -2.590e-007 -2.590e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.250e+000  2.590e-007  1.809e-023  2.590e-007  2.590e-007
+Total                                                          7.948e-017
+
+Time for bias point:   0.12 sec. 
+Total time:            9.79 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.3         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.988 -1.056 -8.54* -31.1* -9.118 -22.8*
+   2       N  -4.928 -4.312 -11.5* -31.1* -14.80 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.112e-007 -8.762e-023 -3.112e-007 -3.112e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.300e+000  3.112e-007  1.816e-023  3.112e-007  3.112e-007
+Total                                                          4.614e-017
+
+Time for bias point:   0.15 sec. 
+Total time:            9.94 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.35        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.989 -1.129 -8.69* -31.1* -9.162 -23.0*
+   2       N  -4.924 -4.325 -11.8* -31.1* -14.75 -29.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.711e-007 -8.990e-023 -3.711e-007 -3.711e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.350e+000  3.711e-007  1.824e-023  3.711e-007  3.711e-007
+Total                                                          1.079e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           10.06 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.4         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.982 -1.181 -8.87* -31.1* -9.203 -23.2*
+   2       N  -4.929 -4.349 -12.3* -31.1* -14.77 -29.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.390e-007 -9.190e-023 -4.390e-007 -4.390e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.400e+000  4.390e-007  1.831e-023  4.390e-007  4.390e-007
+Total                                                         -1.525e-017
+
+Time for bias point:   0.17 sec. 
+Total time:           10.24 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.45        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.979 -1.108 -9.08* -31.1* -9.131 -23.5*
+   2       N  -4.942 -4.344 -12.0* -31.0* -14.87 -29.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -5.152e-007 -9.368e-023 -5.152e-007 -5.152e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.450e+000  5.152e-007  1.838e-023  5.152e-007  5.152e-007
+Total                                                          4.357e-017
+
+Time for bias point:   0.14 sec. 
+Total time:           10.38 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.5         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.980 -1.113 -9.31* -31.2* -9.092 -23.7*
+   2       N  -4.960 -4.324 -11.8* -31.1* -15.03 -29.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.001e-007 -9.526e-023 -6.001e-007 -6.001e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.500e+000  6.001e-007  1.844e-023  6.001e-007  6.001e-007
+Total                                                         -1.471e-016
+
+Time for bias point:   0.18 sec. 
+Total time:           10.57 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.55        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.985 -1.196 -9.63* -31.2* -9.082 -23.8*
+   2       N  -4.955 -4.319 -11.7* -31.2* -14.96 -29.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.938e-007 -9.667e-023 -6.938e-007 -6.938e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.550e+000  6.938e-007  1.851e-023  6.938e-007  6.938e-007
+Total                                                         -4.910e-017
+
+Time for bias point:   0.14 sec. 
+Total time:           10.71 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.6         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.993 -1.234 -9.71* -30.9* -9.099 -23.7*
+   2       N  -4.947 -4.327 -11.6* -30.9* -14.83 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -7.963e-007 -9.796e-023 -7.963e-007 -7.963e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.600e+000  7.963e-007  1.858e-023  7.963e-007  7.963e-007
+Total                                                          3.601e-018
+
+Time for bias point:   0.15 sec. 
+Total time:           10.88 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.65        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.998 -1.165 -9.60* -30.9* -9.144 -23.7*
+   2       N  -4.950 -4.347 -11.5* -30.9* -14.79 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.076e-007 -9.914e-023 -9.076e-007 -9.076e-007
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.650e+000  9.076e-007  1.864e-023  9.076e-007  9.076e-007
+Total                                                         -4.837e-018
+
+Time for bias point:   0.21 sec. 
+Total time:           11.09 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.7         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.994 -1.164 -9.55* -30.9* -9.176 -23.8*
+   2       N  -4.963 -4.378 -11.4* -30.9* -14.83 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.028e-006 -1.002e-022 -1.028e-006 -1.028e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.700e+000  1.028e-006  1.871e-023  1.028e-006  1.028e-006
+Total                                                         -1.427e-016
+
+Time for bias point:   0.13 sec. 
+Total time:           11.23 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.75        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.994 -1.232 -9.53* -30.8* -9.106 -23.7*
+   2       N  -4.986 -4.368 -11.5* -30.8* -14.97 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.156e-006 -1.013e-022 -1.156e-006 -1.156e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.750e+000  1.156e-006  1.877e-023  1.156e-006  1.156e-006
+Total                                                         -1.027e-016
+
+Time for bias point:   0.15 sec. 
+Total time:           11.38 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.8         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.999 -1.334 -9.47* -30.8* -9.069 -23.7*
+   2       N  -5.01* -4.357 -11.4* -30.9* -15.07 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.293e-006 -1.022e-022 -1.293e-006 -1.293e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.800e+000  1.293e-006  1.884e-023  1.293e-006  1.293e-006
+Total                                                         -1.341e-016
+
+Time for bias point:   0.13 sec. 
+Total time:           11.51 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.85        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.008 -1.268 -9.45* -30.8* -9.062 -23.7*
+   2       N  -4.992 -4.361 -11.3* -30.9* -15.01 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.438e-006 -1.032e-022 -1.438e-006 -1.438e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.850e+000  1.438e-006  1.891e-023  1.438e-006  1.438e-006
+Total                                                         -8.922e-017
+
+Time for bias point:   0.19 sec. 
+Total time:           11.71 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.9         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.021 -1.216 -9.45* -31.0* -9.083 -23.7*
+   2       N  -4.990 -4.379 -11.2* -30.8* -14.89 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.590e-006 -1.041e-022 -1.590e-006 -1.590e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.900e+000  1.590e-006  1.897e-023  1.590e-006  1.590e-006
+Total                                                         -3.476e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           11.84 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 1.95        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.016 -1.225 -9.44* -30.9* -9.132 -23.8*
+   2       N  -5.00* -4.408 -11.2* -31.0* -14.86 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.750e-006 -1.051e-022 -1.750e-006 -1.750e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.950e+000  1.750e-006  1.904e-023  1.750e-006  1.750e-006
+Total                                                         -1.221e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           11.99 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2           
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.015 -1.293 -9.42* -30.8* -9.171 -23.8*
+   2       N  -5.02* -4.431 -11.3* -30.9* -14.91 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.916e-006 -1.061e-022 -1.916e-006 -1.916e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.000e+000  1.916e-006  1.910e-023  1.916e-006  1.916e-006
+Total                                                         -6.670e-019
+
+Time for bias point:   0.12 sec. 
+Total time:           12.11 sec. 
+  
+ATLAS> save outf=07_lg10_off_vds200.str
+
+MASTER format file written to 07_lg10_off_vds200.str at Wed Dec 23 10:35:44 2026
+
+ATLAS> solve vdrain=2.05 vstep=0.05 vfinal=3.00 name=drain
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.05        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.018 -1.413 -9.40* -30.7* -8.627 -23.9*
+   2       N  -5.05* -4.410 -11.3* -30.8* -15.07 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.089e-006 -1.071e-022 -2.089e-006 -2.089e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.050e+000  2.089e-006  1.917e-023  2.089e-006  2.089e-006
+Total                                                         -1.328e-017
+
+Time for bias point:   0.13 sec. 
+Total time:           12.66 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.1         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.026 -1.361 -9.41* -30.8* -8.627 -23.9*
+   2       N  -5.06* -4.405 -11.2* -31.0* -15.20 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.268e-006 -1.081e-022 -2.268e-006 -2.268e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.100e+000  2.268e-006  1.924e-023  2.268e-006  2.268e-006
+Total                                                         -4.147e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           12.78 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.15        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.039 -1.286 -9.44* -30.8* -8.627 -24.0*
+   2       N  -5.04* -4.416 -11.1* -30.8* -15.14 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.453e-006 -1.093e-022 -2.453e-006 -2.453e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.150e+000  2.453e-006  1.930e-023  2.453e-006  2.453e-006
+Total                                                         -6.991e-017
+
+Time for bias point:   0.13 sec. 
+Total time:           12.93 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.2         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.048 -1.263 -9.45* -30.9* -8.627 -24.1*
+   2       N  -5.04* -4.441 -11.0* -31.0* -15.00 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.643e-006 -1.105e-022 -2.643e-006 -2.643e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.200e+000  2.643e-006  1.937e-023  2.643e-006  2.643e-006
+Total                                                         -7.641e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           13.05 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.25        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.041 -1.295 -9.44* -30.8* -8.627 -24.1*
+   2       N  -5.06* -4.477 -11.0* -30.8* -14.94 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.838e-006 -1.119e-022 -2.838e-006 -2.838e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.250e+000  2.838e-006  1.943e-023  2.838e-006  2.838e-006
+Total                                                          6.955e-018
+
+Time for bias point:   0.12 sec. 
+Total time:           13.20 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.3         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.040 -1.376 -9.40* -30.9* -8.627 -24.1*
+   2       N  -5.08* -4.486 -11.1* -30.8* -14.96 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.037e-006 -1.133e-022 -3.037e-006 -3.037e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.300e+000  3.037e-006  1.950e-023  3.037e-006  3.037e-006
+Total                                                         -2.047e-017
+
+Time for bias point:   0.13 sec. 
+Total time:           13.34 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.35        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.045 -1.500 -9.37* -30.9* -8.627 -24.0*
+   2       N  -5.12* -4.465 -11.1* -30.8* -15.06 -29.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.241e-006 -1.150e-022 -3.241e-006 -3.241e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.350e+000  3.241e-006  1.956e-023  3.241e-006  3.241e-006
+Total                                                          6.271e-017
+
+Time for bias point:   0.14 sec. 
+Total time:           13.54 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.4         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.054 -1.427 -9.39* -30.9* -8.627 -24.1*
+   2       N  -5.14* -4.461 -11.0* -30.8* -15.18 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.448e-006 -1.169e-022 -3.448e-006 -3.448e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.400e+000  3.448e-006  1.963e-023  3.448e-006  3.448e-006
+Total                                                         -2.013e-016
+
+Time for bias point:   0.14 sec. 
+Total time:           13.68 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.45        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.069 -1.345 -9.45* -30.9* -8.627 -24.2*
+   2       N  -5.13* -4.473 -10.8* -30.9* -15.17 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.660e-006 -1.190e-022 -3.660e-006 -3.660e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.450e+000  3.660e-006  1.970e-023  3.660e-006  3.660e-006
+Total                                                         -5.575e-018
+
+Time for bias point:   0.12 sec. 
+Total time:           13.81 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.5         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.087 -1.309 -9.54* -30.7* -8.627 -24.3*
+   2       N  -5.12* -4.499 -10.7* -30.8* -15.18 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.874e-006 -1.213e-022 -3.874e-006 -3.874e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.500e+000  3.874e-006  1.976e-023  3.874e-006  3.874e-006
+Total                                                         -1.861e-017
+
+Time for bias point:   0.15 sec. 
+Total time:           13.96 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.55        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.079 -1.321 -9.57* -30.8* -8.627 -24.3*
+   2       N  -5.13* -4.537 -10.7* -30.8* -15.22 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.092e-006 -1.238e-022 -4.092e-006 -4.092e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.550e+000  4.092e-006  1.983e-023  4.092e-006  4.092e-006
+Total                                                         -5.619e-017
+
+Time for bias point:   0.13 sec. 
+Total time:           14.10 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.6         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.076 -1.380 -9.49* -30.8* -8.627 -24.2*
+   2       N  -5.15* -4.582 -10.8* -30.8* -15.14 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.312e-006 -1.266e-022 -4.312e-006 -4.312e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.600e+000  4.312e-006  1.989e-023  4.312e-006  4.312e-006
+Total                                                          1.221e-017
+
+Time for bias point:   0.14 sec. 
+Total time:           14.25 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.65        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.079 -1.480 -9.38* -30.8* -8.627 -24.1*
+   2       N  -5.19* -4.551 -11.0* -30.9* -15.13 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.535e-006 -1.297e-022 -4.535e-006 -4.535e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.650e+000  4.535e-006  1.996e-023  4.535e-006  4.535e-006
+Total                                                         -1.173e-016
+
+Time for bias point:   0.13 sec. 
+Total time:           14.38 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.7         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.087 -1.614 -9.31* -30.9* -8.627 -24.1*
+   2       N  -5.22* -4.538 -11.0* -30.9* -15.18 -29.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.760e-006 -1.334e-022 -4.760e-006 -4.760e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.700e+000  4.760e-006  2.002e-023  4.760e-006  4.760e-006
+Total                                                         -7.843e-017
+
+Time for bias point:   0.14 sec. 
+Total time:           14.53 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.75        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.101 -1.552 -9.33* -30.8* -8.627 -24.1*
+   2       N  -5.21* -4.542 -10.9* -30.7* -15.19 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.988e-006 -1.376e-022 -4.988e-006 -4.988e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.750e+000  4.988e-006  2.009e-023  4.988e-006  4.988e-006
+Total                                                         -6.350e-018
+
+Time for bias point:   0.12 sec. 
+Total time:           14.65 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.8         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.120 -1.448 -9.49* -30.7* -8.628 -24.3*
+   2       N  -5.22* -4.562 -10.7* -30.8* -15.18 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -5.217e-006 -1.423e-022 -5.217e-006 -5.217e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.800e+000  5.217e-006  2.016e-023  5.217e-006  5.217e-006
+Total                                                          1.000e-016
+
+Time for bias point:   0.15 sec. 
+Total time:           14.81 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.85        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.124 -1.382 -10.1* -30.8* -8.628 -24.9*
+   2       N  -5.23* -4.596 -10.5* -30.9* -15.18 -28.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -5.449e-006 -1.472e-022 -5.449e-006 -5.449e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.850e+000  5.449e-006  2.022e-023  5.449e-006  5.449e-006
+Total                                                         -3.953e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           14.93 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.9         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.122 -1.358 -9.71* -30.8* -8.628 -24.6*
+   2       N  -5.24* -4.641 -10.4* -30.8* -15.17 -28.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -5.682e-006 -1.520e-022 -5.682e-006 -5.682e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.900e+000  5.682e-006  2.029e-023  5.682e-006  5.682e-006
+Total                                                          1.766e-016
+
+Time for bias point:   0.16 sec. 
+Total time:           15.09 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 2.95        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.124 -1.376 -9.45* -30.8* -8.628 -24.3*
+   2       N  -5.27* -4.653 -10.4* -30.9* -15.17 -28.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -5.917e-006 -1.564e-022 -5.917e-006 -5.917e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.950e+000  5.917e-006  2.035e-023  5.917e-006  5.917e-006
+Total                                                          1.773e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           15.22 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3           
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.129 -1.435 -9.46* -30.8* -8.628 -24.3*
+   2       N  -5.30* -4.649 -10.5* -30.8* -15.16 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.153e-006 -1.604e-022 -6.153e-006 -6.153e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.000e+000  6.153e-006  2.042e-023  6.153e-006  6.153e-006
+Total                                                         -7.354e-018
+
+Time for bias point:   0.14 sec. 
+Total time:           15.37 sec. 
+  
+ATLAS> save outf=07_lg10_off_vds300.str
+
+MASTER format file written to 07_lg10_off_vds300.str at Wed Dec 23 10:35:47 2026
+
+ATLAS> solve vdrain=3.05 vstep=0.05 vfinal=4.00 name=drain
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.05        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.136 -1.529 -9.72* -30.8* -8.628 -24.6*
+   2       N  -5.33* -4.660 -10.7* -30.8* -15.16 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.391e-006 -1.643e-022 -6.391e-006 -6.391e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.050e+000  6.391e-006  2.048e-023  6.391e-006  6.391e-006
+Total                                                          5.112e-017
+
+Time for bias point:   0.14 sec. 
+Total time:           16.03 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.1         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.146 -1.654 -10.3* -30.5* -8.628 -25.1*
+   2       N  -5.33* -4.681 -11.0* -30.8* -15.15 -29.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.630e-006 -1.682e-022 -6.630e-006 -6.630e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.100e+000  6.630e-006  2.055e-023  6.630e-006  6.630e-006
+Total                                                         -2.115e-017
+
+Time for bias point:   0.13 sec. 
+Total time:           16.18 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.15        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.158 -1.658 -9.50* -30.8* -8.629 -24.4*
+   2       N  -5.31* -4.685 -11.3* -30.8* -15.14 -29.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -6.870e-006 -1.727e-022 -6.870e-006 -6.870e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.150e+000  6.870e-006  2.062e-023  6.870e-006  6.870e-006
+Total                                                         -2.651e-016
+
+Time for bias point:   0.13 sec. 
+Total time:           16.32 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.2         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.171 -1.585 -9.25* -30.6* -8.629 -24.2*
+   2       N  -5.29* -4.705 -11.5* -30.8* -15.14 -29.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -7.112e-006 -1.782e-022 -7.112e-006 -7.112e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.200e+000  7.112e-006  2.068e-023  7.112e-006  7.112e-006
+Total                                                          3.353e-017
+
+Time for bias point:   0.14 sec. 
+Total time:           16.47 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.25        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.164 -1.541 -9.11* -30.7* -8.629 -24.0*
+   2       N  -5.28* -4.738 -11.6* -30.7* -15.13 -29.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -7.354e-006 -1.851e-022 -7.354e-006 -7.354e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.250e+000  7.354e-006  2.075e-023  7.354e-006  7.354e-006
+Total                                                         -3.951e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           16.60 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.3         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.156 -1.527 -9.06* -30.6* -8.629 -24.0*
+   2       N  -5.28* -4.783 -11.4* -30.7* -15.13 -29.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -7.597e-006 -1.939e-022 -7.597e-006 -7.597e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.300e+000  7.597e-006  2.081e-023  7.597e-006  7.597e-006
+Total                                                          5.464e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           16.74 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.35        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.151 -1.543 -9.07* -30.7* -8.629 -24.0*
+   2       N  -5.29* -4.756 -11.0* -30.7* -15.12 -29.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -7.841e-006 -2.046e-022 -7.841e-006 -7.841e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.350e+000  7.841e-006  2.088e-023  7.841e-006  7.841e-006
+Total                                                          1.816e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           16.86 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.4         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.149 -1.588 -9.19* -30.7* -8.630 -24.2*
+   2       N  -5.31* -4.720 -10.7* -30.7* -15.12 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -8.086e-006 -2.172e-022 -8.086e-006 -8.086e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.400e+000  8.086e-006  2.094e-023  8.086e-006  8.086e-006
+Total                                                          2.694e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           17.00 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.45        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.151 -1.528 -9.59* -30.6* -8.630 -24.6*
+   2       N  -5.34* -4.699 -10.5* -30.7* -15.12 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -8.331e-006 -2.311e-022 -8.331e-006 -8.331e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.450e+000  8.331e-006  2.101e-023  8.331e-006  8.331e-006
+Total                                                         -2.887e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           17.13 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.5         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.157 -1.474 -9.59* -30.5* -8.630 -24.6*
+   2       N  -5.37* -4.692 -10.3* -30.8* -15.11 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -8.578e-006 -2.454e-022 -8.578e-006 -8.578e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.500e+000  8.578e-006  2.107e-023  8.578e-006  8.578e-006
+Total                                                          2.408e-016
+
+Time for bias point:   0.13 sec. 
+Total time:           17.28 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.55        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.166 -1.453 -9.13* -30.6* -8.630 -24.2*
+   2       N  -5.41* -4.700 -10.3* -30.5* -15.11 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -8.825e-006 -2.588e-022 -8.825e-006 -8.825e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.550e+000  8.825e-006  2.114e-023  8.825e-006  8.825e-006
+Total                                                         -1.877e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           17.41 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.6         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.177 -1.466 -8.96* -30.6* -8.631 -24.1*
+   2       N  -5.43* -4.723 -10.3* -30.5* -15.10 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.072e-006 -2.705e-022 -9.072e-006 -9.072e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.600e+000  9.072e-006  2.120e-023  9.072e-006  9.072e-006
+Total                                                         -1.765e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           17.55 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.65        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.191 -1.512 -8.92* -30.5* -8.631 -24.1*
+   2       N  -5.40* -4.759 -10.3* -30.6* -15.10 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.320e-006 -2.798e-022 -9.320e-006 -9.320e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.650e+000  9.320e-006  2.127e-023  9.320e-006  9.320e-006
+Total                                                          3.594e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           17.68 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.7         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.206 -1.608 -8.94* -30.7* -8.631 -24.1*
+   2       N  -5.37* -4.810 -10.5* -30.6* -15.10 -29.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.568e-006 -2.865e-022 -9.568e-006 -9.568e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.700e+000  9.568e-006  2.133e-023  9.568e-006  9.568e-006
+Total                                                         -1.194e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           17.84 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.75        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.202 -1.576 -9.02* -30.6* -8.631 -24.2*
+   2       N  -5.36* -4.876 -10.7* -30.6* -15.09 -29.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.817e-006 -2.908e-022 -9.817e-006 -9.817e-006
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.750e+000  9.817e-006  2.140e-023  9.817e-006  9.817e-006
+Total                                                         -1.417e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           17.96 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.8         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.192 -1.570 -9.14* -30.6* -8.632 -24.4*
+   2       N  -5.35* -4.908 -10.9* -30.6* -15.09 -29.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.007e-005 -2.931e-022 -1.007e-005 -1.007e-005
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.800e+000  1.007e-005  2.146e-023  1.007e-005  1.007e-005
+Total                                                         -1.515e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           18.10 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.85        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.184 -1.589 -9.30* -30.6* -8.632 -24.6*
+   2       N  -5.35* -4.850 -11.2* -30.6* -15.08 -29.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.032e-005 -2.939e-022 -1.032e-005 -1.032e-005
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.850e+000  1.032e-005  2.153e-023  1.032e-005  1.032e-005
+Total                                                          1.052e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           18.22 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.9         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.181 -1.633 -9.47* -30.6* -8.632 -24.7*
+   2       N  -5.37* -4.804 -11.5* -30.5* -15.08 -29.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.057e-005 -2.937e-022 -1.057e-005 -1.057e-005
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.900e+000  1.057e-005  2.160e-023  1.057e-005  1.057e-005
+Total                                                          1.519e-017
+
+Time for bias point:   0.12 sec. 
+Total time:           18.38 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 3.95        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.181 -1.699 -9.68* -30.6* -8.632 -25.0*
+   2       N  -5.39* -4.771 -11.9* -30.7* -15.08 -29.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.082e-005 -2.927e-022 -1.082e-005 -1.082e-005
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          3.950e+000  1.082e-005  2.166e-023  1.082e-005  1.082e-005
+Total                                                         -3.262e-016
+
+Time for bias point:   0.12 sec. 
+Total time:           18.50 sec. 
+  
+
+Obtaining static solution:
+
+ V(  drain  ) = 4           
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.185 -1.785 -9.92* -30.5* -8.633 -25.2*
+   2       N  -5.42* -4.753 -12.2* -30.5* -15.07 -29.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.107e-005 -2.913e-022 -1.107e-005 -1.107e-005
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          4.000e+000  1.107e-005  2.173e-023  1.107e-005  1.107e-005
+Total                                                          1.621e-018
+
+Time for bias point:   0.11 sec. 
+Total time:           18.64 sec. 
+  
+ATLAS> save outf=07_lg10_off_vds400.str
+
+MASTER format file written to 07_lg10_off_vds400.str at Wed Dec 23 10:35:50 2026
+
+ATLAS> log off
+ATLAS> quit

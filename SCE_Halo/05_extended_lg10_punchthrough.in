@@ -1,0 +1,96 @@
+# Expanded off-state drain sweep, nominal Lg = 10 nm.
+# VGS = 0 V, 300 K; use the baseline transport models to isolate electrostatics.
+# [A] Half of a vertical pillar on a p-(100) wafer, in microns.
+go athena
+line x loc=0.000 spac=0.0015
+line x loc=0.008 spac=0.0007
+line x loc=0.009 spac=0.001
+line x loc=0.018 spac=0.0015
+line x loc=0.045 spac=0.003
+line x loc=0.080 spac=0.004
+line y loc=0.000 spac=0.001
+line y loc=0.020 spac=0.001
+line y loc=0.0250 spac=0.002
+line y loc=0.0300 spac=0.0008
+line y loc=0.0310 spac=0.001
+line y loc=0.0320 spac=0.001
+line y loc=0.0430 spac=0.0015
+line y loc=0.0700 spac=0.004
+line y loc=0.1500 spac=0.014
+init silicon orientation=100 c.boron=1e16 two.d
+
+# Fig.1: equivalent end of masked ICP etch and sacrificial thinning.
+# Nominal foot depth 32 nm. Confirm on the saved mesh.
+# The as-deposited field oxide occupies the top 2 nm at the foot.
+# Validate final radii again when changing the grid.
+etch silicon start x=0.009 y=-0.01
+etch continue x=0.009 y=0.0318
+etch continue x=0.10 y=0.0318
+etch done x=0.10 y=-0.01
+
+# [B] Figs.2-3: final 2 nm conformal oxide, in-situ doped poly equivalent.
+# Deposition stands in for the final oxide (no thermal Si consumption).
+# 10 nm poly here, etched to an outer radius of 18 nm. In-situ P
+# replaces the thick film and 4-direction implant in the patent.
+deposit oxide thick=0.002 div=2
+deposit poly thick=0.010 div=4 c.phos=1e20
+etch poly right p1.x=0.018
+
+# [C] Fig.4. Drain at the base, not on the back of the wafer.
+# Normal-incidence surrogate, not 4 azimuths. Time in min (0.1=6 s).
+deposit photoresist thick=0.035 div=3
+etch photoresist right p1.x=0.018
+# Gaussian floor implant, neglect channeling in this approximation.
+implant arsenic dose=1e15 energy=10 tilt=0 rotation=0 gauss
+strip photoresist
+method fermi compress
+diffuse time=0.1 temp=1000 nitrogen
+
+# [D] Fig.5 equivalent. Recess the poly geometrically before oxide fill.
+# Avoids removing buried sidewall oxide with a global 'etch oxide above'.
+etch poly above p1.y=0.0198
+deposit oxide thick=0.075 div=12
+etch oxide above p1.y=-0.002
+
+# [E] Fig.6: reduced B energy/dose for this scaled pillar; shallow As source.
+# The boron profile is distributed, not a fixed-length box.
+implant boron dose=6e13 energy=6 tilt=0 rotation=0 gauss
+implant arsenic dose=1e15 energy=4 tilt=0 rotation=0 pearson
+diffuse time=0.025 temp=950 nitrogen
+
+# [F] Figs.7-8: oxide cap, windows, metal source and outer drain.
+deposit oxide thick=0.008 div=2
+etch oxide above p1.y=0.000
+etch oxide right p1.x=0.045
+deposit aluminum thick=0.006 div=2
+etch aluminum start x=0.007 y=-0.05
+etch continue x=0.007 y=0.0500
+etch continue x=0.055 y=0.0500
+etch done x=0.055 y=-0.05
+# Gate lead is an ideal contact to the poly sleeve. No separate via.
+electrode name=source x=0.003
+electrode name=gate x=0.014 y=0.0230
+electrode name=drain x=0.065
+structure outfile=05_extended_lg10_process.str
+
+go atlas
+mesh infile=05_extended_lg10_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+output con.band val.band e.field j.electron qfn
+solve init
+log outf=05_extended_lg10_idvd_vgs000.log
+solve vdrain=0
+solve vdrain=0.025 vstep=0.025 vfinal=0.05 name=drain
+save outf=05_extended_lg10_off_vds005.str
+solve vdrain=0.075 vstep=0.025 vfinal=1.00 name=drain
+save outf=05_extended_lg10_off_vds100.str
+solve vdrain=1.05 vstep=0.05 vfinal=2.00 name=drain
+save outf=05_extended_lg10_off_vds200.str
+solve vdrain=2.05 vstep=0.05 vfinal=3.00 name=drain
+save outf=05_extended_lg10_off_vds300.str
+solve vdrain=3.05 vstep=0.05 vfinal=4.00 name=drain
+save outf=05_extended_lg10_off_vds400.str
+log off
+quit

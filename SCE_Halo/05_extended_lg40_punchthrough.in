@@ -1,0 +1,23 @@
+# Expanded off-state drain sweep, nominal Lg = 40 nm.
+# VGS = 0 V, 300 K; use the baseline transport models to isolate electrostatics.
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+output con.band val.band e.field j.electron qfn
+solve init
+log outf=05_extended_lg40_idvd_vgs000.log
+solve vdrain=0
+solve vdrain=0.025 vstep=0.025 vfinal=0.05 name=drain
+save outf=05_extended_lg40_off_vds005.str
+solve vdrain=0.075 vstep=0.025 vfinal=1.00 name=drain
+save outf=05_extended_lg40_off_vds100.str
+solve vdrain=1.05 vstep=0.05 vfinal=2.00 name=drain
+save outf=05_extended_lg40_off_vds200.str
+solve vdrain=2.05 vstep=0.05 vfinal=3.00 name=drain
+save outf=05_extended_lg40_off_vds300.str
+solve vdrain=3.05 vstep=0.05 vfinal=4.00 name=drain
+save outf=05_extended_lg40_off_vds400.str
+log off
+quit

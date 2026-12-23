@@ -1,0 +1,13 @@
+# Output characteristic for the baseline device at VGS = 1 V.
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+solve init
+solve vgate=0.025 vstep=0.025 vfinal=1.00 name=gate
+log outf=04_idvd_vgs100.log
+solve vdrain=0
+solve vdrain=0.025 vstep=0.025 vfinal=1.00 name=drain
+log off
+quit

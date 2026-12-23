@@ -1,0 +1,15 @@
+# 02_isothermal | single wire | K and V
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+solve init
+solve vgate=0.05 vstep=0.05 vfinal=1 name=gate
+log outf=02_isothermal.log
+solve vdrain=0
+solve vdrain=0.025
+solve vdrain=0.05 vstep=0.05 vfinal=1 name=drain
+log off
+save outf=02_isothermal.str
+quit

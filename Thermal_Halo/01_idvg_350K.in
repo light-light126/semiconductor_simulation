@@ -1,0 +1,15 @@
+# 01_idvg_350K | single wire | K and V
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=350 print
+method newton trap
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05 vstep=0.05 vfinal=1 name=drain
+log outf=01_idvg_350K.log
+solve vgate=0
+solve vgate=0.025 vstep=0.025 vfinal=1 name=gate
+log off
+quit

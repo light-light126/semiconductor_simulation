@@ -1,0 +1,11 @@
+# TPCS version: 6
+key electrical at 6
+key overlay at 4
+key contours 1 at 4
+select 1
+xygraph yaxis scale linear
+xygraph xaxis "Drain Voltage" linear
+xygraph yaxis none
+xygraph yaxis "Global device temperature" linear
+
+range yaxis 300, 306.5 increment 1,5

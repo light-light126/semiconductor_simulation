@@ -1,0 +1,19 @@
+# TPCS version: 6
+key electrical at 1
+key overlay at 2
+key contours 1 at 6
+select 1
+show mesh off
+show edges on
+show materials off
+show contours on
+show electrodes on
+contours 1 impurity "Lattice Temperature"
+contours 1 materials all
+contours 1 min 300
+contours 1 max 306
+contours 1 nsteps 13
+contours 1 type fill
+contours 1 apply
+range xaxis 0, 0.02 increment 0.005,5
+range yaxis 0.015, 0.075 increment 0.01,5

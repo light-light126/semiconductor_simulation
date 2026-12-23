@@ -1,0 +1,19 @@
+# 03_selfheat | single wire | K and V
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print lat.temp
+thermcontact num=1 elec.num=1 ext.temp=300
+thermcontact num=2 elec.num=3 ext.temp=300
+probe name=Tmid lat.temp x=0 y=0.040
+probe name=Tfoot lat.temp x=0 y=0.062
+method newton trap
+solve init
+solve vgate=0.05 vstep=0.05 vfinal=1 name=gate
+log outf=03_selfheat.log
+solve vdrain=0
+solve vdrain=0.025
+solve vdrain=0.05 vstep=0.05 vfinal=1 name=drain
+log off
+save outf=03_selfheat.str
+quit

@@ -1,0 +1,12 @@
+# TPCS version: 6
+key electrical at 6
+key overlay at 4
+key contours 1 at 4
+select 1
+xygraph yaxis scale linear
+xygraph xaxis "Drain Voltage" linear
+xygraph yaxis none
+xygraph yaxis "Drain Current" linear
+
+range xaxis 0.8, 1.02 increment 0.02,4
+range yaxis 1.988e-5, 2.085e-5 increment 1e-7,5

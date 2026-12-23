@@ -1,0 +1,11 @@
+# TPCS version: 6
+key electrical at 6
+key overlay at 4
+key contours 1 at 4
+select 1
+xygraph yaxis scale linear
+xygraph xaxis "Gate Voltage" linear
+xygraph yaxis none
+xygraph yaxis "Drain Current" linear
+
+range yaxis 0, 0.000028 increment 0.000004,4

@@ -1,0 +1,17 @@
+# 04_traps | assumed interface perturbation, not a time calibration
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+inttrap acceptor e.level=0.4 density=5e11 degen=1 sign=1e-15 sigp=1e-15 x.min=0.0079 x.max=0.0081 y.min=0.020 y.max=0.060
+method newton trap
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05 vstep=0.05 vfinal=1 name=drain
+log outf=04_traps.log
+solve vgate=0
+solve vgate=0.025 vstep=0.025 vfinal=1 name=gate
+log off
+save outf=04_traps.str
+quit

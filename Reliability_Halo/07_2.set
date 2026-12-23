@@ -1,0 +1,8 @@
+# TPCS version: 6
+select 1
+xygraph yaxis scale linear
+xygraph xaxis "Transient time" linear
+xygraph yaxis none
+xygraph yaxis "Drain Current" linear
+range xaxis 1.02e-6, 6e-6 increment 5e-7,5
+range yaxis 1.3e-11, 1.75e-11 increment 5e-13,5

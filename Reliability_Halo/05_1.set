@@ -1,0 +1,8 @@
+# TPCS version: 6
+select 1
+xygraph yaxis scale linear
+xygraph xaxis "Transient time" linear
+xygraph yaxis none
+xygraph yaxis "Fmid" linear
+range xaxis 0, 1.2e-8 increment 2e-9,5
+range yaxis 0.78, 1.08 increment 0.05,5

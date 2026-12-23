@@ -1,0 +1,23 @@
+# 300 K, low drain bias, pulse and return to read voltage
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+
+method newton trap
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+solve vgate=0.05 vstep=0.05 vfinal=0.25 name=gate
+method newton trap quasi tol.time=1e-3 dt.max=1e-6
+log outf=06_control.log
+solve vgate=0.25 tstep=1e-12 tstop=1e-9
+solve vgate=1 ramptime=1e-8 tstep=1e-11 tstop=1e-6
+log off
+save outf=06_control_stress.str
+log outf=06_control_return.log
+solve vgate=0.25 ramptime=1e-8 tstep=1e-11 tstop=1.1e-5
+log off
+save outf=06_control_return.str
+quit

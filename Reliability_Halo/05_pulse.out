@@ -1,0 +1,3195 @@
+
+*** this is deckbuild version UNKNOWN ***
+
+# 300 K, low drain bias, pulse and return to read voltage
+go atlas
+
+
+                                   A T L A S
+
+            Version:  atlas 5.32.1.R (Fri Jun 18 07:51:00 PDT 2021)
+
+                           Copyright (c) 1984 - 2021
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : not licensed
+
+                  BLAZE BUNDLE                    : not licensed
+
+                  TFT BUNDLE                      : not licensed
+
+                  ORGANIC BUNDLE                  : not licensed
+
+                  DEVICE3D BUNDLE                 : not licensed
+
+                  TFT3D BUNDLE                    : not licensed
+
+               ======================================================
+
+                           Wed Dec 23 15:37:15 2026
+
+                       Executing on host: LAPTOP-KDHM363V
+                     Current SFLM Server: 127.0.0.1:3162/
+
+
+
+ATLAS> mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+	####################################################
+	######                                        ######
+	######           Running on 1 CPU             ######
+	######           24 CPUs available            ######
+	######                                        ######
+	####################################################
+
+Reading MASTER format file ../GAA_Halo/xj_06_process.str from ATHENA.
+ Read 2283 nodes.
+ Read 4353 triangles.
+ Read 5 regions.
+ Read 3 electrodes.
+ 4713382 net bytes allocated during read.
+
+Electrode bias information:
+ V(  source  ) =  0.000000E+00
+ V(   gate   ) =  0.000000E+00
+ V(  drain   ) =  0.000000E+00
+
+Electrode geometry information: 
+ No.  Name       x.min      x.max      y.min      y.max
+   1 source      0.000E+00  6.599E-03 -6.000E-03  0.000E+00
+   2 gate        1.000E-02  1.800E-02  2.000E-02  6.000E-02
+   3 drain       5.500E-02  8.000E-02  5.600E-02  6.200E-02
+ATLAS> contact name=gate workfun=4.55
+
+Mesh
+ Type:               cylindrical
+ Total grid points:  2283
+ Total triangles  :  4353
+ Obtuse triangles :  78  (1.79187 %)
+ATLAS> models conmob fldmob srh fermi bgn temp=300 print
+ATLAS> inttrap acceptor e.level=0.4 density=5e11 degen=1 sign=1e-15 sigp=1e-15 x.min=0.0079 x.max=0.0081 y.min=0.020 y.max=0.060
+ATLAS> probe name=Fmid ftacc.inttrap x=0.008 y=0.040
+ATLAS> method newton trap
+
+
+CONSTANTS:
+ Boltzmann's constant  = 1.38066e-023 J/K
+ Elementary charge     = 1.60219e-019 C
+ Permitivity in vacuum = 8.85419e-014 F/cm
+ Temperature           = 300 K
+ Thermal voltage       = 0.025852 V
+
+REGIONAL MATERIAL PARAMETERS:
+ Region       :        1         2         3         4         5   
+ Material     :    Silicon      SiO2 Polysilicon  Aluminum  Aluminum 
+ Type         :    semicond. insulator   metal     metal     metal  
+
+ Average Composition Fraction 
+ X-composition:         0         0         0         0         0 
+ Y-composition:         0         0         0         0         0 
+
+ Band Parameters
+ Epsilon      :      11.8       3.9                               
+ Eg (eV)      :      1.08         9                               
+ Chi (eV)     :      4.17       0.9                               
+ Nc (per cc)  :  2.8e+019                                         
+ Nv (per cc)  : 1.04e+019                                         
+ ni (per cc)  : 1.45e+010                                         
+
+ Bandgap Temperature Dependent Parameters 
+ eg300 (eV)   :      1.08                                         
+ egalpha(eV/K):  0.000473                                         
+ egbeta (K)   :       636                                         
+
+ Bandgap Narrowing Parameters 
+ bgn.e (eV)   :     0.009                                         
+ bgn.n (/cc)  :    1e+017                                         
+ bgn.c        :       0.5                                         
+ ubgn.b       :  3.1e+012                                         
+ ubgn.c       :  3.9e-005                                         
+ bgn.shnk.me  :     0.321                                         
+ bgn.shnk.mh  :     0.346                                         
+ bgn.shnk.eps :      11.7                                         
+ bgn.shnk.ge  :        12                                         
+ bgn.shnk.gh  :         4                                         
+ bgn.lind.anc :   0.00974                                         
+ bgn.lind.bnc :   0.00139                                         
+ bgn.lind.anv :    0.0127                                         
+ bgn.lind.bnv :    0.0014                                         
+ bgn.lind.apc :    0.0114                                         
+ bgn.lind.bpc :   0.00205                                         
+ bgn.lind.apv :    0.0111                                         
+ bgn.lind.bpv :   0.00206                                         
+ bgn.lind.cpv :         0                                         
+ bgn.lind.nd  :    1e+018                                         
+ bgn.lind.na  :    1e+018                                         
+
+ Effective Richardson Constants
+ An*          :       110                                         
+ Ap*          :        30                                         
+
+ Recombination Parameters
+ taun0        :    1e-007                                         
+ taup0        :    1e-007                                         
+ etrap        :         0                                         
+ lt.taun      :         0                                         
+ lt.taup      :         0                                         
+ augn         :  2.8e-031                                         
+ augp         :  9.9e-032                                         
+ augkn        :         0                                         
+ augkp        :         0                                         
+ copt         :         0                                         
+
+ Band-to-band tunneling Parameters
+ mass.tunnel  :      0.25                                         
+ me.tunnel    :     0.322                                         
+ mh.tunnel    :     0.549                                         
+
+ Thermal Velocities
+ vn (cm/s)    : 1.08e+007                                         
+ vp (cm/s)    :  1.3e+007                                         
+
+ Saturation Velocities
+ vsatn (cm/s) : 1.03e+007                                         
+ vsatp (cm/s) : 1.03e+007                                         
+
+ Piezoelectric Parameters
+ e33 (C/m^2)  :         0                                         
+ e31 (C/m^2)  :         0                                         
+ Psp (C/m^2)  :         0                                         
+ Alattice (Å) :      5.43         0                               
+
+REGIONAL MODEL FLAGS:
+ Region:          1    2    3    4    5 
+ SRH              T                      
+ consrh           F                      
+ klasrh           F                      
+ schsrh           F                      
+ Auger            F                      
+ klaaug           F                      
+ picaug           F                      
+ hnsaug           F                      
+ auggen           F                      
+ kerraug          F                      
+ richteraug       F                      
+ optr             F                      
+ optr.gb          F                      
+ bgn(std/kla)     T                      
+ ubgn             F                      
+ bgn.alamo        F                      
+ bgn.bennett      F                      
+ bgn.schenk       F                      
+ bgn.lind         F                      
+ bgn.persson      F                      
+ incomplete       F                      
+ inc.two_level    F                      
+ inc.ion          F                      
+ ioniz            F                      
+ inc.cryo         F                      
+ bbt              F                      
+ bbtauto          F                      
+ bbthurkx         F                      
+ bbtkane          F                      
+ bbtschenk        F                      
+ bbtheigl         F                      
+ bbtnonlocal      F                      
+ tat(local)       F                      
+ tatnonlocal      F                      
+ tat(coulombic)   F                      
+ impact           F                      
+ Boltzmann        F                      
+ Fermi-Dirac      T                      
+ cubic35          F                      
+
+Gain and Rsp scaling
+  Gain scale factor  :         1         1 
+  Rsp scale factor   :         1         1 
+
+
+REGIONAL MOBILITY MODEL SUMMARY:
+
+  Region #1:
+
+    Model for Electrons:
+
+      Concentration Dependent Mobility
+      @ Temperature =     300 Kelvin 
+      Using built-in model (refer to manual).
+
+      Parallel Field Dependent Mobility
+        Using parallel field model.
+          Using built-in Silicon model for Vsat.
+          alpha = 2.4e+007
+          theta = 0.8
+          tnom = 600
+          beta (@300K) = 2
+
+
+    Model for Holes:
+
+      Concentration Dependent Mobility
+      @ Temperature =     300 Kelvin 
+      Using built-in model (refer to manual).
+
+      Parallel Field Dependent Mobility
+        Using parallel field model.
+          Using built-in Silicon model for Vsat.
+          alpha = 2.4e+007
+          theta = 0.8
+          tnom = 600
+          beta (@300K) = 1
+
+
+
+Contacts:
+Name         Num  Work fn    Resist.    Capacit.   Induct.
+                   (eV)      (Ohms)     (Farads)   (Henries)
+source        1     0.000   0.000E+00  0.000E+00  0.000E+00
+gate          2     4.550   0.000E+00  0.000E+00  0.000E+00
+drain         3     0.000   0.000E+00  0.000E+00  0.000E+00
+  
+ATLAS> solve init
+
+Starting module:   SPISCES                        
+
+
+Obtaining static solution:
+
+
+init           psi    psi 
+direct          x     rhs 
+   i    j  m  -5.00* -26.0*
+---------------------------
+   1    1  G  -0.903 -16.42
+   1    2  G  -0.845 -16.46
+   1    3  G  -0.778 -16.46
+   1    4  G  -0.699 -16.55
+   1    5  G  -0.602 -16.65
+   1    6  G  -0.477 -16.78
+   1    7  G  -0.301 -16.96
+   1    8  G  -0.086 -17.29
+   1    9  G   0.083 -17.85
+   1   10  G  -0.265 -19.04
+   1   11  G  -1.272 -20.38
+   1   12  G  -2.957 -22.15
+   1   13  G  -6.40* -25.63
+  
+ATLAS> solve vdrain=0.01
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.01        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.345 -0.559 -0.925 -21.26 -3.149 -15.30
+   2       N  -1.186 -1.066 -1.869 -22.40 -5.470 -17.02
+   3       N  -3.357 -2.915 -3.323 -26.1* -10.68 -20.7*
+   4       N  -7.02* -6.68* -6.45* -31.9* -16.49 -25.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -2.102e-015 -4.043e-026 -2.102e-015 -2.102e-015
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          1.000e-002  2.086e-015  4.499e-024  2.086e-015  2.086e-015
+Total                                                         -1.651e-017
+
+Time for bias point:   0.27 sec. 
+Total time:            2.27 sec. 
+  
+ATLAS> solve vdrain=0.025
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.025       
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.074 -2.535 -1.320 -25.21 -11.00 -16.70
+   2       N  -5.85* -5.41* -2.927 -30.3* -16.43 -22.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -4.099e-015 -1.011e-025 -4.099e-015 -4.099e-015
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          2.500e-002  4.099e-015  1.114e-023  4.099e-015  4.099e-015
+Total                                                          5.368e-019
+
+Time for bias point:   0.16 sec. 
+Total time:            2.47 sec. 
+  
+ATLAS> solve vdrain=0.05
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.05        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.704 -2.140 -0.835 -24.59 -10.17 -15.89
+   2       N  -5.19* -4.610 -2.054 -28.9* -16.32 -20.7*
+   3       N  -9.84* -10.3* -6.13* -31.8* -16.41 -25.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -5.730e-015 -1.852e-025 -5.730e-015 -5.730e-015
+gate           0.000e+000  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.000e-002  5.750e-015  1.976e-023  5.750e-015  5.750e-015
+Total                                                          1.978e-017
+
+Time for bias point:   0.19 sec. 
+Total time:            2.69 sec. 
+  
+ATLAS> solve vgate=0.05 vstep=0.05 vfinal=0.25 name=gate
+  
+ Warning: Projection cannot be done with
+ current bias step.  Using previous solution
+ for initial guess.
+  
+
+Obtaining static solution:
+
+ V(   gate  ) = 0.05        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.280  0.073 -0.323 -20.30 -6.226 -13.49
+   2       N  -1.231 -0.287 -0.624 -20.84 -9.109 -13.77
+   3       N  -1.780 -1.817 -1.123 -24.08 -11.28 -16.01
+   4       N  -5.09* -4.026 -3.319 -28.1* -16.58 -21.5*
+   5       N  -9.13* -9.20* -7.81* -31.9* -16.47 -25.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.497e-014 -1.917e-025 -3.497e-014 -3.497e-014
+gate           5.000e-002  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.000e-002  3.499e-014  1.945e-023  3.499e-014  3.499e-014
+Total                                                          1.597e-017
+
+Time for bias point:   0.32 sec. 
+Total time:            3.13 sec. 
+  
+
+Obtaining static solution:
+
+ V(   gate  ) = 0.1         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.910 -1.240 -2.620 -22.19 -8.465 -16.81
+   2       N  -3.331 -2.657 -3.938 -24.66 -13.08 -20.5*
+   3       N  -5.59* -5.91* -6.40* -31.5* -16.51 -25.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.968e-013 -2.022e-025 -1.968e-013 -1.968e-013
+gate           1.000e-001  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.000e-002  1.968e-013  1.905e-023  1.968e-013  1.968e-013
+Total                                                         -4.263e-018
+
+Time for bias point:   0.22 sec. 
+Total time:            3.35 sec. 
+  
+
+Obtaining static solution:
+
+ V(   gate  ) = 0.15        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.732 -1.063 -3.020 -21.74 -8.407 -16.81
+   2       N  -2.804 -2.301 -4.033 -23.87 -12.90 -19.6*
+   3       N  -4.663 -5.10* -6.22* -29.8* -16.54 -24.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -9.291e-013 -2.152e-025 -9.291e-013 -9.291e-013
+gate           1.500e-001  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.000e-002  9.291e-013  1.859e-023  9.291e-013  9.291e-013
+Total                                                          1.440e-017
+
+Time for bias point:   0.22 sec. 
+Total time:            3.57 sec. 
+  
+
+Obtaining static solution:
+
+ V(   gate  ) = 0.2         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.692 -0.954 -3.674 -21.44 -8.418 -17.11
+   2       N  -3.241 -2.030 -4.804 -23.43 -12.89 -20.9*
+   3       N  -4.298 -4.679 -7.54* -28.8* -16.47 -24.5*
+   4       N  -10.6* -9.34* -12.6* -31.8* -16.35 -27.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -3.758e-012 -2.243e-025 -3.758e-012 -3.758e-012
+gate           2.000e-001  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.000e-002  3.758e-012  1.822e-023  3.758e-012  3.758e-012
+Total                                                         -1.172e-017
+
+Time for bias point:   0.26 sec. 
+Total time:            3.83 sec. 
+  
+
+Obtaining static solution:
+
+ V(   gate  ) = 0.25        
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.846 -0.857 -4.458 -22.26 -8.386 -18.2*
+   2       N  -3.353 -2.032 -6.00* -24.66 -12.61 -22.3*
+   3       N  -5.49* -5.33* -8.35* -31.1* -16.57 -26.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       It(A)
+=========================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000  0.000e+000
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011  1.625e-011
+Total                                                         -7.240e-018
+
+Time for bias point:   0.19 sec. 
+Total time:            4.02 sec. 
+  
+ATLAS> method newton trap quasi tol.time=1e-3 dt.max=1e-6
+ATLAS> log outf=05_pulse.log
+ATLAS> solve vgate=0.25 tstep=1e-12 tstop=1e-9
+
+Time =  5.857864E-13     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -11.9* -11.0* -15.0* -31.8* -16.31 -28.6*
+
+Time =  1.000000E-12     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -14.0* -11.4* -15.6* -31.8* -16.46 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011  6.576e-022 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000  4.757e-019  4.757e-019
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -2.934e-020  1.625e-011
+Total                                                                     -2.361e-017
+
+Time for bias point:   0.24 sec. 
+Total time:            4.42 sec. 
+  
+
+Next time step =  2.000000E-12 sec.
+
+Time =  2.171573E-12     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.8* -12.0* -15.6* -31.7* -16.49 -28.6*
+
+Time =  3.000000E-12     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.6* -12.5* -16.1* -31.8* -16.35 -28.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -4.521e-022 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -9.021e-021 -9.021e-021
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -3.734e-020  1.625e-011
+Total                                                                     -1.597e-017
+
+Time for bias point:   0.19 sec. 
+Total time:            4.62 sec. 
+  
+
+Next time step =  4.000000E-12 sec.
+
+Time =  5.343146E-12     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.4* -13.0* -16.4* -31.8* -16.46 -28.3*
+
+Time =  7.000000E-12     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.5* -13.4* -16.8* -31.8* -16.49 -28.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -2.260e-022 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -3.658e-021 -3.658e-021
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -1.789e-020  1.625e-011
+Total                                                                     -2.404e-017
+
+Time for bias point:   0.18 sec. 
+Total time:            4.85 sec. 
+  
+
+Next time step =  8.000000E-12 sec.
+
+Time =  1.168629E-11     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -14.0* -13.8* -17.4* -31.9* -16.47 -28.5*
+
+Time =  1.500000E-11     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.8* -13.7* -17.8* -31.9* -16.48 -28.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -1.130e-022 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -8.733e-022 -8.733e-022
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -8.045e-021  1.625e-011
+Total                                                                     -1.447e-017
+
+Time for bias point:   0.19 sec. 
+Total time:            5.05 sec. 
+  
+
+Next time step =  1.600000E-11 sec.
+
+Time =  2.437258E-11     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.6* -13.7* -17.1* -31.7* -16.47 -28.5*
+
+Time =  3.100000E-11     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.8* -13.8* -17.6* -31.8* -16.49 -28.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -5.651e-023 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -5.651e-023 -5.651e-023
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -3.224e-021  1.625e-011
+Total                                                                     -2.243e-017
+
+Time for bias point:   0.23 sec. 
+Total time:            5.28 sec. 
+  
+
+Next time step =  3.200000E-11 sec.
+
+Time =  4.974517E-11     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.8* -13.9* -17.1* -31.7* -16.45 -28.3*
+
+Time =  6.300000E-11     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.6* -13.6* -17.2* -31.8* -16.49 -28.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -2.312e-023 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000  5.137e-024  5.137e-024
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -1.707e-021  1.625e-011
+Total                                                                     -1.421e-017
+
+Time for bias point:   0.18 sec. 
+Total time:            5.47 sec. 
+  
+
+Next time step =  6.400000E-11 sec.
+
+Time =  1.004903E-10     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.5* -13.5* -16.9* -31.7* -16.46 -28.5*
+
+Time =  1.270000E-10     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.7* -13.8* -17.1* -31.8* -16.49 -28.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -7.706e-024 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000  6.678e-023  6.678e-023
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -8.008e-022  1.625e-011
+Total                                                                     -2.237e-017
+
+Time for bias point:   0.19 sec. 
+Total time:            5.67 sec. 
+  
+
+Next time step =  1.280000E-10 sec.
+
+Time =  2.019807E-10     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -14.0* -14.0* -16.6* -31.8* -16.45 -28.3*
+
+Time =  2.550000E-10     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.8* -13.8* -16.8* -31.8* -16.49 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -3.853e-024 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000  1.525e-022  1.525e-022
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -4.267e-022  1.625e-011
+Total                                                                     -1.421e-017
+
+Time for bias point:   0.20 sec. 
+Total time:            5.87 sec. 
+  
+
+Next time step =  2.560000E-10 sec.
+
+Time =  4.049613E-10     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.5* -13.5* -16.3* -31.7* -16.41 -28.2*
+
+Time =  5.110000E-10     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.7* -13.7* -16.5* -31.8* -16.49 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -1.926e-024 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000  4.045e-023  4.045e-023
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -2.012e-022  1.625e-011
+Total                                                                     -2.237e-017
+
+Time for bias point:   0.17 sec. 
+Total time:            6.05 sec. 
+  
+
+Next time step =  5.120000E-10 sec.
+
+Time =  7.974496E-10     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -14.0* -13.9* -16.1* -31.7* -16.47 -28.3*
+
+Time =  1.000000E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.5* -13.5* -16.3* -31.9* -16.48 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -1.009e-024 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000  3.832e-023  3.832e-023
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -1.111e-022  1.625e-011
+Total                                                                     -1.421e-017
+
+Time for bias point:   0.18 sec. 
+Total time:            6.25 sec. 
+  
+ATLAS> solve vgate=1 ramptime=1e-8 tstep=1e-11 tstop=1e-6
+
+Time =  1.005858E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.775 -1.821 -6.69* -31.7* -10.31 -21.7*
+   2       N  -5.65* -3.917 -9.85* -31.8* -16.58 -28.5*
+   3       N  -12.2* -10.00* -16.0* -31.8* -16.47 -28.5*
+
+Time =  1.010000E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.925 -1.913 -6.82* -31.8* -10.61 -21.9*
+   2       N  -5.95* -4.203 -10.1* -31.8* -16.48 -28.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -5.512e-010 -2.390e-025 -5.512e-010 -6.385e-013 -5.519e-010
+gate           2.507e-001  0.000e+000  0.000e+000  0.000e+000  2.591e-009  2.591e-009
+drain          5.000e-002 -2.040e-009  1.795e-023 -2.040e-009  6.413e-013 -2.039e-009
+Total                                                                     -1.711e-017
+
+Time for bias point:   0.41 sec. 
+Total time:            6.72 sec. 
+  
+
+Next time step =  2.000000E-11 sec.
+
+Time =  1.021716E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.474 -1.482 -6.38* -30.6* -9.707 -21.0*
+   2       N  -5.04* -3.294 -9.23* -31.9* -15.80 -27.4*
+
+Time =  1.030000E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.624 -1.635 -6.53* -30.9* -10.01 -21.3*
+   2       N  -5.34* -3.593 -9.53* -31.8* -16.40 -27.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -5.515e-010 -2.616e-025 -5.515e-010 -7.652e-013 -5.523e-010
+gate           2.523e-001  0.000e+000  0.000e+000  0.000e+000  2.589e-009  2.589e-009
+drain          5.000e-002 -2.037e-009  1.792e-023 -2.037e-009 -3.344e-016 -2.037e-009
+Total                                                                     -8.202e-018
+
+Time for bias point:   0.31 sec. 
+Total time:            7.03 sec. 
+  
+
+Next time step =  4.000000E-11 sec.
+
+Time =  1.053431E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.173 -1.182 -6.08* -29.4* -9.105 -20.4*
+   2       N  -4.435 -2.693 -8.62* -31.7* -14.58 -26.2*
+
+Time =  1.070000E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.323 -1.333 -6.23* -29.6* -9.406 -20.7*
+   2       N  -4.733 -2.989 -8.92* -31.9* -15.18 -26.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -5.544e-010 -3.107e-025 -5.544e-010 -7.650e-013 -5.552e-010
+gate           2.553e-001  0.000e+000  0.000e+000  0.000e+000  2.590e-009  2.590e-009
+drain          5.000e-002 -2.035e-009  1.786e-023 -2.035e-009  1.766e-017 -2.035e-009
+Total                                                                      2.342e-018
+
+Time for bias point:   0.32 sec. 
+Total time:            7.35 sec. 
+  
+
+Next time step =  8.000000E-11 sec.
+
+Time =  1.116863E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.872 -0.881 -5.77* -28.2* -8.501 -19.8*
+   2       N  -3.826 -2.103 -8.01* -31.1* -13.36 -25.0*
+   3       N  -8.52* -6.36* -11.5* -31.8* -16.60 -28.6*
+
+Time =  1.150000E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.022 -1.032 -5.92* -28.4* -8.802 -20.1*
+   2       N  -4.121 -2.394 -8.30* -31.7* -13.95 -25.5*
+   3       N  -9.12* -6.95* -12.2* -31.8* -16.62 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -5.609e-010 -4.259e-025 -5.609e-010 -7.648e-013 -5.617e-010
+gate           2.612e-001  0.000e+000  0.000e+000  0.000e+000  2.593e-009  2.593e-009
+drain          5.000e-002 -2.032e-009  1.771e-023 -2.032e-009  2.554e-017 -2.032e-009
+Total                                                                     -2.269e-018
+
+Time for bias point:   0.44 sec. 
+Total time:            7.80 sec. 
+  
+
+Next time step =  1.600000E-10 sec.
+
+Time =  1.243726E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.571 -0.580 -5.47* -27.0* -7.896 -19.2*
+   2       N  -3.211 -1.527 -7.39* -29.3* -12.13 -23.7*
+   3       N  -7.29* -5.16* -10.2* -31.9* -16.56 -28.4*
+
+Time =  1.310000E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.721 -0.731 -5.61* -27.2* -8.197 -19.5*
+   2       N  -3.500 -1.812 -7.68* -29.9* -12.71 -24.3*
+   3       N  -7.87* -5.74* -10.8* -31.8* -16.58 -28.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -5.779e-010 -7.453e-025 -5.779e-010 -7.644e-013 -5.787e-010
+gate           2.733e-001  0.000e+000  0.000e+000  0.000e+000  2.599e-009  2.599e-009
+drain          5.000e-002 -2.020e-009  1.728e-023 -2.020e-009  4.776e-017 -2.020e-009
+Total                                                                      1.264e-017
+
+Time for bias point:   0.96 sec. 
+Total time:            8.81 sec. 
+  
+
+Next time step =  3.200000E-10 sec.
+
+Time =  1.497452E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.270 -0.279 -5.15* -25.88 -7.289 -18.6*
+   2       N  -2.583 -0.966 -6.75* -27.6* -10.85 -22.4*
+   3       N  -6.03* -3.982 -9.04* -31.8* -16.55 -28.2*
+
+Time =  1.630000E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.421 -0.430 -5.29* -26.1* -7.590 -18.9*
+   2       N  -2.862 -1.245 -7.03* -28.1* -11.37 -22.9*
+   3       N  -6.59* -4.523 -9.73* -31.8* -16.47 -28.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -6.390e-010 -1.984e-024 -6.390e-010 -7.637e-013 -6.398e-010
+gate           2.973e-001  0.000e+000  0.000e+000  0.000e+000  2.613e-009  2.613e-009
+drain          5.000e-002 -1.973e-009  1.552e-023 -1.973e-009  1.329e-016 -1.973e-009
+Total                                                                      2.898e-017
+
+Time for bias point:   1.35 sec. 
+Total time:           10.17 sec. 
+  
+
+Next time step =  4.399114E-10 sec.
+
+Time =  1.887694E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.132 -0.142 -4.985 -25.36 -7.007 -18.3*
+   2       N  -2.263 -0.712 -6.42* -26.7* -10.15 -21.7*
+   3       N  -5.38* -3.410 -8.83* -31.8* -16.37 -27.3*
+
+Time =  2.069911E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.283 -0.293 -5.11* -25.55 -7.309 -18.5*
+   2       N  -2.537 -0.991 -6.67* -26.9* -10.71 -22.2*
+   3       N  -5.93* -3.927 -9.60* -31.8* -16.65 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -8.629e-010 -6.770e-024 -8.629e-010 -7.628e-013 -8.637e-010
+gate           3.302e-001  0.000e+000  0.000e+000  0.000e+000  2.637e-009  2.637e-009
+drain          5.000e-002 -1.773e-009  8.532e-024 -1.773e-009  4.644e-016 -1.773e-009
+Total                                                                      1.488e-017
+
+Time for bias point:   1.28 sec. 
+Total time:           11.45 sec. 
+  
+
+Next time step =  4.522518E-10 sec.
+
+Time =  2.334834E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.120 -0.131 -4.933 -25.00 -6.981 -18.2*
+   2       N  -2.174 -0.694 -6.30* -25.90 -10.06 -21.4*
+   3       N  -5.21* -3.287 -9.34* -31.1* -15.91 -27.5*
+
+Time =  2.522163E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.272 -0.283 -5.07* -24.86 -7.284 -18.4*
+   2       N  -2.429 -0.976 -6.55* -26.1* -10.72 -21.9*
+   3       N  -5.74* -3.802 -10.1* -31.7* -16.59 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.600e-009 -2.266e-023 -1.600e-009 -7.625e-013 -1.600e-009
+gate           3.642e-001  0.000e+000  0.000e+000  0.000e+000  2.677e-009  2.677e-009
+drain          5.000e-002 -1.077e-009 -1.473e-023 -1.077e-009  1.597e-015 -1.077e-009
+Total                                                                      2.018e-017
+
+Time for bias point:   1.31 sec. 
+Total time:           12.77 sec. 
+  
+
+Next time step =  4.444221E-10 sec.
+
+Time =  2.782500E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.130 -0.143 -4.908 -24.30 -6.997 -18.1*
+   2       N  -2.100 -0.719 -6.22* -25.11 -10.06 -21.2*
+   3       N  -5.09* -3.241 -9.60* -30.1* -15.68 -27.4*
+
+Time =  2.966585E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.282 -0.297 -5.04* -24.12 -7.301 -18.4*
+   2       N  -2.343 -1.006 -6.51* -25.23 -10.57 -21.8*
+   3       N  -5.64* -3.770 -10.1* -30.7* -16.36 -28.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -3.906e-009 -7.150e-023 -3.906e-009 -7.642e-013 -3.906e-009
+gate           3.975e-001  0.000e+000  0.000e+000  0.000e+000  2.747e-009  2.747e-009
+drain          5.000e-002  1.159e-009 -8.589e-023  1.159e-009  5.127e-015  1.159e-009
+Total                                                                      2.095e-018
+
+Time for bias point:   1.29 sec. 
+Total time:           14.06 sec. 
+  
+
+Next time step =  4.468216E-10 sec.
+
+Time =  3.228327E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.131 -0.150 -4.887 -23.47 -6.996 -18.0*
+   2       N  -1.989 -0.739 -6.20* -24.22 -9.909 -21.1*
+   3       N  -4.971 -3.193 -9.08* -29.0* -15.50 -26.8*
+
+Time =  3.413407E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.286 -0.310 -5.06* -23.27 -7.301 -18.3*
+   2       N  -2.223 -1.040 -6.44* -24.41 -10.52 -21.7*
+   3       N  -5.48* -3.745 -9.22* -29.8* -16.34 -27.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.091e-008 -2.136e-022 -1.091e-008 -7.710e-013 -1.092e-008
+gate           4.310e-001  0.000e+000  0.000e+000  0.000e+000  2.874e-009  2.874e-009
+drain          5.000e-002  8.041e-009 -2.928e-022  8.041e-009  1.536e-014  8.041e-009
+Total                                                                     -1.646e-017
+
+Time for bias point:   1.28 sec. 
+Total time:           15.35 sec. 
+  
+
+Next time step =  4.689221E-10 sec.
+
+Time =  3.688095E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.120 -0.150 -4.787 -22.63 -6.960 -17.9*
+   2       N  -1.787 -0.755 -6.03* -23.43 -9.819 -21.0*
+   3       N  -4.419 -3.109 -8.23* -28.0* -14.97 -25.3*
+
+Time =  3.882329E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.278 -0.317 -4.827 -22.56 -7.267 -18.1*
+   2       N  -1.982 -1.071 -6.26* -23.79 -10.34 -21.6*
+   3       N  -4.750 -3.652 -8.62* -28.9* -16.01 -26.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -3.183e-008 -5.994e-022 -3.183e-008 -7.913e-013 -3.183e-008
+gate           4.662e-001  0.000e+000  0.000e+000  0.000e+000  3.063e-009  3.063e-009
+drain          5.000e-002  2.877e-008 -8.613e-022  2.877e-008  4.322e-014  2.877e-008
+Total                                                                      4.737e-018
+
+Time for bias point:   1.25 sec. 
+Total time:           16.61 sec. 
+  
+
+Next time step =  5.123639E-10 sec.
+
+Time =  4.182465E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.093 -0.138 -4.542 -22.14 -6.894 -17.7*
+   2       N  -1.513 -0.763 -5.81* -23.07 -9.522 -20.9*
+   3       N  -4.206 -2.963 -7.95* -27.4* -14.29 -24.8*
+
+Time =  4.394693E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.249 -0.303 -4.599 -22.46 -7.203 -17.9*
+   2       N  -1.710 -1.081 -5.95* -23.83 -10.09 -21.1*
+   3       N  -4.758 -3.656 -8.73* -28.9* -15.35 -26.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -9.400e-008 -1.551e-021 -9.400e-008 -8.465e-013 -9.401e-008
+gate           5.046e-001  0.000e+000  0.000e+000  0.000e+000  3.276e-009  3.276e-009
+drain          5.000e-002  9.073e-008 -2.306e-021  9.073e-008  1.167e-013  9.073e-008
+Total                                                                     -4.476e-017
+
+Time for bias point:   1.23 sec. 
+Total time:           17.84 sec. 
+  
+
+Next time step =  5.775616E-10 sec.
+
+Time =  4.733021E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.050 -0.112 -4.337 -23.13 -6.806 -17.5*
+   2       N  -1.229 -0.777 -5.43* -24.35 -9.205 -19.7*
+   3       N  -3.895 -3.168 -7.89* -30.1* -13.61 -24.6*
+   4       N  -7.81* -7.39* -12.2* -31.7* -16.26 -28.5*
+
+Time =  4.972255E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.217 -0.311 -4.459 -23.22 -7.118 -17.8*
+   2       N  -1.490 -1.178 -5.70* -24.89 -9.771 -20.0*
+   3       N  -4.095 -3.661 -8.03* -30.4* -14.80 -24.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -2.619e-007 -3.387e-021 -2.619e-007 -9.527e-013 -2.619e-007
+gate           5.479e-001  0.000e+000  0.000e+000  0.000e+000  3.667e-009  3.667e-009
+drain          5.000e-002  2.583e-007 -5.340e-021  2.583e-007  2.563e-013  2.583e-007
+Total                                                                      2.954e-017
+
+Time for bias point:   1.47 sec. 
+Total time:           19.32 sec. 
+  
+
+Next time step =  7.593164E-10 sec.
+
+Time =  5.417052E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.034 -0.091 -4.156 -23.05 -6.594 -17.25
+   2       N  -0.977 -0.873 -5.25* -24.60 -8.793 -18.8*
+   3       N  -3.008 -2.857 -6.75* -28.9* -12.68 -22.5*
+   4       N  -7.19* -6.75* -10.5* -31.8* -16.55 -28.7*
+
+Time =  5.731571E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.120 -0.353 -4.328 -24.40 -6.911 -17.7*
+   2       N  -1.379 -1.409 -5.56* -26.5* -9.684 -19.6*
+   3       N  -3.807 -3.800 -7.47* -31.5* -14.30 -23.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -6.485e-007 -4.970e-021 -6.485e-007 -1.055e-012 -6.485e-007
+gate           6.049e-001  0.000e+000  0.000e+000  0.000e+000  4.160e-009  4.160e-009
+drain          5.000e-002  6.443e-007 -9.409e-021  6.443e-007  3.912e-013  6.443e-007
+Total                                                                     -2.654e-017
+
+Time for bias point:   1.53 sec. 
+Total time:           20.86 sec. 
+  
+
+Next time step =  1.270194E-09 sec.
+
+Time =  6.475634E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.254 -0.059 -3.999 -24.16 -6.193 -17.08
+   2       N  -0.783 -1.029 -4.807 -26.2* -8.410 -18.4*
+   3       N  -2.705 -2.898 -6.21* -30.1* -12.15 -21.5*
+   4       N  -6.54* -6.33* -9.52* -31.8* -16.38 -28.3*
+
+Time =  7.001765E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.104 -0.384 -4.401 -26.1* -6.523 -17.8*
+   2       N  -1.332 -1.676 -5.40* -28.7* -8.879 -19.6*
+   3       N  -3.848 -3.992 -7.53* -31.8* -14.11 -23.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.483e-006 -2.302e-021 -1.483e-006 -1.098e-012 -1.483e-006
+gate           7.001e-001  0.000e+000  0.000e+000  0.000e+000  4.546e-009  4.546e-009
+drain          5.000e-002  1.478e-006 -9.930e-021  1.478e-006  4.496e-013  1.478e-006
+Total                                                                     -1.084e-019
+
+Time for bias point:   1.41 sec. 
+Total time:           22.27 sec. 
+  
+
+Next time step =  2.099276E-09 sec.
+
+Time =  8.231493E-09     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.472 -0.119 -4.815 -25.54 -5.831 -16.49
+   2       N  -0.827 -1.352 -4.857 -28.1* -7.391 -18.5*
+   3       N  -2.846 -3.029 -6.20* -31.8* -10.70 -21.7*
+
+Time =  9.101041E-09     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.322 -0.460 -6.36* -26.5* -6.178 -19.9*
+   2       N  -1.426 -1.926 -6.66* -29.6* -8.228 -20.2*
+   3       N  -3.956 -4.140 -6.96* -31.0* -12.37 -20.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -2.905e-006 -5.732e-024 -2.905e-006 -1.077e-012 -2.905e-006
+gate           8.576e-001  0.000e+000  0.000e+000  0.000e+000  4.762e-009  4.762e-009
+drain          5.000e-002  2.900e-006 -8.007e-021  2.900e-006  4.253e-013  2.900e-006
+Total                                                                      4.006e-018
+
+Time for bias point:   1.40 sec. 
+Total time:           23.68 sec. 
+  
+
+Next time step =  3.494284E-09 sec.
+
+Time =  1.114795E-08     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.661 -0.225 -5.93* -26.2* -5.573 -19.3*
+   2       N  -0.977 -1.532 -6.59* -29.2* -7.168 -20.5*
+   3       N  -2.949 -3.257 -8.05* -31.9* -10.29 -23.9*
+
+Time =  1.259533E-08     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.680 -4.732 -6.57* -31.9* -13.85 -23.4*
+   2       N  -8.97* -9.18* -10.4* -31.8* -16.49 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.095e-006 -1.467e-022 -4.095e-006  4.083e-013 -4.095e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000 -1.843e-009 -1.843e-009
+drain          5.000e-002  4.097e-006 -7.655e-021  4.097e-006 -1.532e-013  4.097e-006
+Total                                                                     -3.994e-018
+
+Time for bias point:   1.11 sec. 
+Total time:           24.80 sec. 
+  
+
+Next time step =  2.084859E-09 sec.
+
+Time =  1.381661E-08     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.892 -4.932 -6.75* -31.8* -14.27 -23.7*
+   2       N  -9.39* -9.61* -10.9* -31.8* -16.46 -29.0*
+
+Time =  1.468018E-08     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -4.193 -5.23* -8.01* -31.7* -14.88 -25.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -1.135e-022 -4.096e-006  6.350e-016 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000  1.174e-013  1.174e-013
+drain          5.000e-002  4.096e-006 -7.262e-021  4.096e-006  1.933e-015  4.096e-006
+Total                                                                      7.436e-017
+
+Time for bias point:   0.80 sec. 
+Total time:           25.60 sec. 
+  
+
+Next time step =  4.169717E-09 sec.
+
+Time =  1.712275E-08     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -7.78* -8.73* -8.22* -31.7* -16.52 -29.0*
+
+Time =  1.884990E-08     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -8.08* -9.03* -7.47* -31.8* -16.53 -28.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -1.079e-022 -4.096e-006 -2.829e-020 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000 -7.133e-018 -7.133e-018
+drain          5.000e-002  4.096e-006 -6.581e-021  4.096e-006 -5.305e-020  4.096e-006
+Total                                                                     -1.624e-017
+
+Time for bias point:   0.66 sec. 
+Total time:           26.28 sec. 
+  
+
+Next time step =  8.339434E-09 sec.
+
+Time =  2.373503E-08     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -10.6* -10.6* -7.18* -31.8* -16.51 -28.7*
+
+Time =  2.718934E-08     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -10.8* -10.8* -7.45* -31.9* -16.51 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -8.786e-023 -4.096e-006  7.688e-025 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000  2.321e-022  2.321e-022
+drain          5.000e-002  4.096e-006 -5.395e-021  4.096e-006 -4.016e-024  4.096e-006
+Total                                                                     -2.370e-017
+
+Time for bias point:   0.59 sec. 
+Total time:           26.88 sec. 
+  
+
+Next time step =  1.667887E-08 sec.
+
+Time =  3.695959E-08     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -10.4* -10.4* -7.04* -31.9* -16.48 -28.4*
+
+Time =  4.386820E-08     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -10.6* -10.6* -7.27* -31.9* -16.53 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -5.932e-023 -4.096e-006  1.971e-026 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000  3.785e-024  3.785e-024
+drain          5.000e-002  4.096e-006 -3.619e-021  4.096e-006 -2.375e-024  4.096e-006
+Total                                                                     -1.719e-017
+
+Time for bias point:   0.60 sec. 
+Total time:           27.49 sec. 
+  
+
+Next time step =  3.335774E-08 sec.
+
+Time =  6.340871E-08     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -10.3* -10.3* -6.95* -31.9* -16.42 -28.2*
+
+Time =  7.722594E-08     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -10.6* -10.6* -7.27* -31.8* -16.50 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -2.675e-023 -4.096e-006  1.232e-026 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000  6.308e-025  6.308e-025
+drain          5.000e-002  4.096e-006 -1.600e-021  4.096e-006 -9.129e-025  4.096e-006
+Total                                                                     -2.331e-017
+
+Time for bias point:   0.62 sec. 
+Total time:           28.11 sec. 
+  
+
+Next time step =  6.671547E-08 sec.
+
+Time =  1.163070E-07     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -10.4* -10.4* -7.08* -31.9* -16.42 -28.5*
+
+Time =  1.439414E-07     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -10.9* -10.9* -7.57* -31.9* -16.53 -29.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -5.057e-024 -4.096e-006  0.000e+000 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000  3.154e-025  3.154e-025
+drain          5.000e-002  4.096e-006 -2.554e-022  4.096e-006 -8.181e-025  4.096e-006
+Total                                                                     -2.113e-017
+
+Time for bias point:   0.59 sec. 
+Total time:           28.71 sec. 
+  
+
+Next time step =  1.334309E-07 sec.
+
+Time =  2.221034E-07     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -11.1* -11.1* -7.69* -31.9* -16.42 -29.7*
+
+Time =  2.773724E-07     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -11.9* -11.9* -8.59* -31.8* -16.50 -31.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -5.802e-025 -4.096e-006  6.160e-028 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000  1.577e-025  1.577e-025
+drain          5.000e-002  4.096e-006  2.215e-023  4.096e-006 -3.865e-025  4.096e-006
+Total                                                                     -2.339e-017
+
+Time for bias point:   0.62 sec. 
+Total time:           29.34 sec. 
+  
+
+Next time step =  2.668619E-07 sec.
+
+Time =  4.336964E-07     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -12.0* -12.0* -8.64* -31.9* -16.42 -30.8*
+
+Time =  5.442342E-07     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.1* -13.1* -9.75* -31.9* -16.53 -30.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -9.979e-025 -4.096e-006  6.160e-028 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000  1.577e-025  1.577e-025
+drain          5.000e-002  4.096e-006 -3.751e-024  4.096e-006 -1.485e-025  4.096e-006
+Total                                                                     -1.718e-017
+
+Time for bias point:   0.56 sec. 
+Total time:           29.90 sec. 
+  
+
+Next time step =  5.337238E-07 sec.
+
+Time =  8.112156E-07     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -12.6* -12.6* -9.27* -31.9* -16.42 -30.8*
+
+Time =  1.000000E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.0* -13.2* -9.95* -31.8* -16.50 -30.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.096e-006 -9.146e-025 -4.096e-006  7.214e-028 -4.096e-006
+gate           1.000e+000  0.000e+000  0.000e+000  0.000e+000  4.617e-026  4.617e-026
+drain          5.000e-002  4.096e-006  1.414e-024  4.096e-006 -9.964e-026  4.096e-006
+Total                                                                     -2.729e-017
+
+Time for bias point:   0.46 sec. 
+Total time:           30.36 sec. 
+  
+ATLAS> log off
+ATLAS> save outf=05_pulse_stress.str
+
+MASTER format file written to 05_pulse_stress.str at Wed Dec 23 15:37:46 2026
+
+ATLAS> log outf=05_pulse_return.log
+ATLAS> solve vgate=0.25 ramptime=1e-8 tstep=1e-11 tstop=1.1e-5
+
+Time =  1.000006E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.850 -2.918 -12.3* -31.8* -10.62 -27.9*
+   2       N  -6.12* -6.70* -15.5* -31.9* -16.42 -30.7*
+
+Time =  1.000010E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.000 -3.053 -12.4* -31.7* -10.92 -28.5*
+   2       N  -6.59* -6.98* -16.0* -31.8* -16.41 -31.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.088e-006 -9.132e-025 -4.088e-006  7.092e-013 -4.088e-006
+gate           9.992e-001  0.000e+000  0.000e+000  0.000e+000 -4.895e-009 -4.895e-009
+drain          5.000e-002  4.093e-006  1.415e-024  4.093e-006 -1.420e-012  4.093e-006
+Total                                                                     -2.109e-017
+
+Time for bias point:   0.91 sec. 
+Total time:           32.64 sec. 
+  
+
+Next time step =  2.000000E-11 sec.
+
+Time =  1.000022E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.549 -2.607 -11.8* -31.2* -10.02 -27.5*
+   2       N  -5.61* -6.08* -14.9* -31.8* -16.25 -30.8*
+
+Time =  1.000030E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.699 -2.757 -11.9* -31.5* -10.32 -27.7*
+   2       N  -5.91* -6.38* -15.2* -31.8* -16.43 -30.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.076e-006 -9.108e-025 -4.076e-006  1.049e-012 -4.076e-006
+gate           9.978e-001  0.000e+000  0.000e+000  0.000e+000 -4.832e-009 -4.832e-009
+drain          5.000e-002  4.081e-006  1.417e-024  4.081e-006 -3.824e-013  4.081e-006
+Total                                                                      1.515e-017
+
+Time for bias point:   0.93 sec. 
+Total time:           33.65 sec. 
+  
+
+Next time step =  4.000000E-11 sec.
+
+Time =  1.000053E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.248 -2.304 -11.4* -30.5* -9.413 -26.8*
+   2       N  -5.00* -5.48* -14.2* -31.7* -15.04 -30.9*
+
+Time =  1.000070E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.398 -2.453 -11.4* -30.8* -9.714 -27.0*
+   2       N  -5.30* -5.77* -14.5* -31.8* -15.64 -30.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.052e-006 -9.065e-025 -4.052e-006  1.046e-012 -4.052e-006
+gate           9.947e-001  0.000e+000  0.000e+000  0.000e+000 -4.831e-009 -4.831e-009
+drain          5.000e-002  4.057e-006  1.421e-024  4.057e-006 -3.889e-013  4.057e-006
+Total                                                                     -4.755e-018
+
+Time for bias point:   0.93 sec. 
+Total time:           34.58 sec. 
+  
+
+Next time step =  8.000000E-11 sec.
+
+Time =  1.000117E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.947 -2.000 -10.9* -29.8* -8.809 -26.0*
+   2       N  -4.393 -4.864 -13.5* -31.8* -13.82 -30.7*
+
+Time =  1.000150E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.097 -2.147 -10.9* -30.1* -9.108 -26.2*
+   2       N  -4.688 -5.16* -13.7* -31.8* -14.42 -30.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.004e-006 -8.996e-025 -4.004e-006  1.048e-012 -4.004e-006
+gate           9.887e-001  0.000e+000  0.000e+000  0.000e+000 -4.828e-009 -4.828e-009
+drain          5.000e-002  4.009e-006  1.426e-024  4.009e-006 -3.904e-013  4.009e-006
+Total                                                                     -1.306e-017
+
+Time for bias point:   0.83 sec. 
+Total time:           35.44 sec. 
+  
+
+Next time step =  1.600000E-10 sec.
+
+Time =  1.000244E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.645 -1.693 -10.4* -29.2* -8.202 -25.2*
+   2       N  -3.777 -4.242 -12.7* -31.9* -12.60 -29.3*
+
+Time =  1.000310E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.796 -1.836 -10.4* -29.5* -8.499 -25.4*
+   2       N  -4.065 -4.529 -12.9* -31.8* -13.18 -29.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -3.907e-006 -8.903e-025 -3.907e-006  1.050e-012 -3.907e-006
+gate           9.767e-001  0.000e+000  0.000e+000  0.000e+000 -4.823e-009 -4.823e-009
+drain          5.000e-002  3.911e-006  1.434e-024  3.911e-006 -3.934e-013  3.911e-006
+Total                                                                     -3.672e-018
+
+Time for bias point:   0.89 sec. 
+Total time:           36.35 sec. 
+  
+
+Next time step =  3.200000E-10 sec.
+
+Time =  1.000497E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.344 -1.379 -9.92* -28.5* -7.590 -24.4*
+   2       N  -3.146 -3.599 -11.8* -31.8* -11.35 -27.9*
+
+Time =  1.000630E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.495 -1.514 -10.0* -28.8* -7.884 -24.7*
+   2       N  -3.421 -3.873 -12.1* -31.8* -11.91 -28.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -3.710e-006 -8.809e-025 -3.710e-006  1.055e-012 -3.710e-006
+gate           9.527e-001  0.000e+000  0.000e+000  0.000e+000 -4.811e-009 -4.811e-009
+drain          5.000e-002  3.715e-006  1.442e-024  3.715e-006 -3.994e-013  3.715e-006
+Total                                                                      4.045e-017
+
+Time for bias point:   0.90 sec. 
+Total time:           37.29 sec. 
+  
+
+Next time step =  6.400000E-10 sec.
+
+Time =  1.001005E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.043 -1.052 -9.50* -27.8* -6.967 -23.7*
+   2       N  -2.484 -2.912 -11.0* -31.8* -10.05 -26.4*
+   3       N  -5.88* -6.07* -14.4* -31.8* -16.11 -30.9*
+
+Time =  1.001270E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.194 -1.169 -9.59* -28.0* -7.255 -23.9*
+   2       N  -2.730 -3.156 -11.2* -31.9* -10.58 -26.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -3.308e-006 -8.707e-025 -3.308e-006  1.065e-012 -3.308e-006
+gate           9.047e-001  0.000e+000  0.000e+000  0.000e+000 -4.784e-009 -4.784e-009
+drain          5.000e-002  3.313e-006  1.455e-024  3.313e-006 -4.115e-013  3.313e-006
+Total                                                                      2.613e-016
+
+Time for bias point:   1.07 sec. 
+Total time:           38.39 sec. 
+  
+
+Next time step =  1.280000E-09 sec.
+
+Time =  1.002020E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.258 -0.693 -9.08* -27.0* -6.324 -22.9*
+   2       N  -1.750 -2.125 -10.0* -30.2* -8.667 -24.8*
+   3       N  -4.471 -4.578 -12.9* -31.8* -13.31 -30.0*
+
+Time =  1.002550E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.107 -0.766 -9.10* -27.0* -6.597 -23.0*
+   2       N  -1.919 -2.302 -10.2* -30.3* -9.129 -25.1*
+   3       N  -4.902 -4.980 -13.1* -31.8* -14.23 -30.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -2.470e-006 -8.399e-025 -2.470e-006  1.084e-012 -2.470e-006
+gate           8.088e-001  0.000e+000  0.000e+000  0.000e+000 -4.706e-009 -4.706e-009
+drain          5.000e-002  2.474e-006  1.516e-024  2.474e-006 -4.342e-013  2.474e-006
+Total                                                                     -1.468e-017
+
+Time for bias point:   1.25 sec. 
+Total time:           39.64 sec. 
+  
+
+Next time step =  2.560000E-09 sec.
+
+Time =  1.004050E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.559 -0.252 -8.53* -25.65 -5.607 -21.9*
+   2       N  -0.798 -0.982 -8.89* -27.2* -7.277 -22.6*
+   3       N  -2.684 -2.854 -10.9* -31.0* -10.75 -25.8*
+
+Time =  1.005110E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.408 -0.174 -8.30* -25.06 -5.863 -21.5*
+   2       N  -0.690 -0.560 -8.69* -25.95 -8.009 -22.3*
+   3       N  -2.392 -2.395 -10.5* -29.6* -11.56 -25.0*
+   4       N  -5.77* -5.63* -13.4* -31.8* -16.42 -30.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -7.426e-007 -5.595e-025 -7.426e-007  1.078e-012 -7.426e-007
+gate           6.168e-001  0.000e+000  0.000e+000  0.000e+000 -4.286e-009 -4.286e-009
+drain          5.000e-002  7.469e-007  2.147e-024  7.469e-007 -4.224e-013  7.469e-007
+Total                                                                      3.773e-018
+
+Time for bias point:   1.38 sec. 
+Total time:           41.03 sec. 
+  
+
+Next time step =  2.442999E-09 sec.
+
+Time =  1.006541E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.538 -0.001 -7.79* -19.54 -4.998 -20.7*
+   2       N  -0.083  2.138 -7.81* -23.01 -6.060 -20.8*
+   3       N  -1.178  0.241 -7.64* -25.27 -8.369 -21.6*
+   4       N  -3.481 -2.370 -9.25* -29.0* -12.57 -25.0*
+   5       N  -7.36* -6.22* -13.1* -31.8* -16.53 -30.9*
+
+Time =  1.007553E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.427 -0.005 -7.34* -20.12 -5.342 -20.1*
+   2       N  -0.391  1.325 -8.07* -23.65 -6.695 -21.9*
+   3       N  -2.613 -0.613 -7.69* -25.30 -9.775 -23.0*
+   4       N  -4.760 -3.677 -9.70* -31.6* -15.13 -27.8*
+
+Warning: Convergence problems.  Will repeat with smaller time-step.
+New dt = 1.221500E-09.
+
+
+
+Time =  1.005826E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.237 -0.116 -8.13* -24.48 -6.193 -21.3*
+   2       N  -0.699 -0.173 -8.85* -24.90 -8.265 -22.3*
+   3       N  -2.304 -2.006 -9.90* -28.7* -11.30 -24.8*
+   4       N  -5.54* -5.11* -12.8* -31.8* -16.45 -30.7*
+
+Time =  1.006331E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.087 -0.085 -8.02* -24.04 -6.472 -21.1*
+   2       N  -0.849  0.083 -8.94* -24.25 -8.448 -22.6*
+   3       N  -2.651 -2.008 -9.04* -28.6* -11.99 -24.5*
+   4       N  -6.44* -5.57* -12.4* -31.8* -16.48 -31.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.565e-007 -1.277e-025 -1.565e-007  9.071e-013 -1.565e-007
+gate           5.251e-001  0.000e+000  0.000e+000  0.000e+000 -3.469e-009 -3.469e-009
+drain          5.000e-002  1.600e-007  3.143e-024  1.600e-007 -1.970e-013  1.600e-007
+Total                                                                     -5.396e-018
+
+Time for bias point:   3.52 sec. 
+Total time:           44.58 sec. 
+  
+
+Next time step =  5.747780E-10 sec.
+
+Time =  1.006668E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.064 -0.150 -8.03* -24.36 -6.812 -21.2*
+   2       N  -1.217 -0.215 -9.20* -25.10 -9.143 -23.4*
+   3       N  -3.665 -2.703 -9.99* -30.6* -13.63 -26.7*
+   4       N  -7.94* -6.99* -14.5* -31.8* -16.52 -31.1*
+
+Time =  1.006906E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.195 -0.249 -8.06* -24.71 -7.104 -21.4*
+   2       N  -1.594 -0.551 -9.42* -25.79 -9.851 -24.4*
+   3       N  -4.601 -3.181 -10.5* -30.9* -15.16 -27.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.716e-008  3.462e-026 -4.716e-008  8.083e-013 -4.716e-008
+gate           4.820e-001  0.000e+000  0.000e+000  0.000e+000 -3.048e-009 -3.048e-009
+drain          5.000e-002  5.021e-008  3.716e-024  5.021e-008 -6.660e-014  5.021e-008
+Total                                                                     -1.080e-017
+
+Time for bias point:   1.36 sec. 
+Total time:           45.95 sec. 
+  
+
+Next time step =  3.279258E-10 sec.
+
+Time =  1.007098E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.278 -0.316 -8.06* -25.35 -7.285 -21.5*
+   2       N  -1.864 -0.740 -9.55* -26.7* -10.27 -24.9*
+   3       N  -4.868 -3.391 -11.2* -31.8* -15.95 -29.0*
+
+Time =  1.007234E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.423 -0.453 -8.13* -25.81 -7.582 -21.7*
+   2       N  -2.240 -1.086 -9.81* -27.4* -10.90 -25.3*
+   3       N  -5.50* -3.949 -11.8* -31.8* -16.46 -30.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -2.123e-008  8.908e-026 -2.123e-008  7.838e-013 -2.123e-008
+gate           4.574e-001  0.000e+000  0.000e+000  0.000e+000 -2.904e-009 -2.904e-009
+drain          5.000e-002  2.413e-008  4.032e-024  2.413e-008 -3.372e-014  2.413e-008
+Total                                                                     -2.639e-018
+
+Time for bias point:   1.14 sec. 
+Total time:           47.09 sec. 
+  
+
+Next time step =  3.279258E-10 sec.
+
+Time =  1.007426E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.269 -0.295 -7.90* -25.53 -7.279 -21.4*
+   2       N  -2.010 -0.668 -9.47* -26.9* -10.34 -24.5*
+   3       N  -4.992 -3.273 -10.8* -31.8* -16.16 -28.9*
+
+Time =  1.007562E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.417 -0.437 -7.98* -25.95 -7.577 -21.6*
+   2       N  -2.392 -1.041 -9.74* -27.7* -11.00 -25.0*
+   3       N  -5.72* -3.904 -11.4* -31.8* -16.42 -30.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -8.936e-009  1.224e-025 -8.936e-009  7.705e-013 -8.935e-009
+gate           4.328e-001  0.000e+000  0.000e+000  0.000e+000 -2.803e-009 -2.803e-009
+drain          5.000e-002  1.174e-008  4.335e-024  1.174e-008 -1.517e-014  1.174e-008
+Total                                                                      3.770e-018
+
+Time for bias point:   1.33 sec. 
+Total time:           48.42 sec. 
+  
+
+Next time step =  3.081248E-10 sec.
+
+Time =  1.007743E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.291 -0.310 -7.78* -25.78 -7.329 -21.3*
+   2       N  -2.215 -0.705 -9.45* -27.3* -10.56 -24.5*
+   3       N  -5.37* -3.388 -10.6* -31.7* -16.58 -29.6*
+
+Time =  1.007870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.440 -0.456 -7.86* -26.2* -7.627 -21.6*
+   2       N  -2.575 -1.083 -9.74* -28.1* -11.20 -25.0*
+   3       N  -6.12* -4.049 -11.2* -31.9* -16.50 -30.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -3.677e-009  1.411e-025 -3.677e-009  7.650e-013 -3.676e-009
+gate           4.097e-001  0.000e+000  0.000e+000  0.000e+000 -2.740e-009 -2.740e-009
+drain          5.000e-002  6.416e-009  4.613e-024  6.416e-009 -6.973e-015  6.416e-009
+Total                                                                     -1.340e-017
+
+Time for bias point:   1.25 sec. 
+Total time:           49.68 sec. 
+  
+
+Next time step =  2.964724E-10 sec.
+
+Time =  1.008044E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.306 -0.321 -7.65* -26.0* -7.359 -21.2*
+   2       N  -2.347 -0.732 -9.42* -27.6* -10.67 -24.5*
+   3       N  -5.68* -3.511 -10.3* -31.9* -16.39 -29.2*
+
+Time =  1.008167E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.456 -0.469 -7.73* -26.3* -7.658 -21.5*
+   2       N  -2.683 -1.111 -9.65* -28.4* -11.30 -25.1*
+   3       N  -6.32* -4.183 -10.9* -31.8* -16.37 -30.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.359e-009  1.522e-025 -1.359e-009  7.629e-013 -1.359e-009
+gate           3.875e-001  0.000e+000  0.000e+000  0.000e+000 -2.697e-009 -2.697e-009
+drain          5.000e-002  4.056e-009  4.875e-024  4.056e-009 -3.229e-015  4.056e-009
+Total                                                                     -6.335e-018
+
+Time for bias point:   1.25 sec. 
+Total time:           50.94 sec. 
+  
+
+Next time step =  2.904008E-10 sec.
+
+Time =  1.008337E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.314 -0.327 -7.52* -25.98 -7.376 -21.1*
+   2       N  -2.433 -0.746 -9.31* -27.8* -10.78 -24.5*
+   3       N  -5.81* -3.619 -9.99* -31.8* -16.44 -28.9*
+
+Time =  1.008457E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.464 -0.476 -7.60* -26.3* -7.676 -21.4*
+   2       N  -2.772 -1.126 -9.45* -28.5* -11.44 -25.0*
+   3       N  -6.46* -4.293 -10.6* -31.8* -16.57 -30.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -3.171e-010  1.588e-025 -3.171e-010  7.623e-013 -3.164e-010
+gate           3.657e-001  0.000e+000  0.000e+000  0.000e+000 -2.668e-009 -2.668e-009
+drain          5.000e-002  2.984e-009  5.128e-024  2.984e-009 -1.500e-015  2.984e-009
+Total                                                                     -2.922e-018
+
+Time for bias point:   1.36 sec. 
+Total time:           52.30 sec. 
+  
+
+Next time step =  2.914120E-10 sec.
+
+Time =  1.008628E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.311 -0.323 -7.37* -25.96 -7.373 -21.0*
+   2       N  -2.497 -0.736 -9.09* -27.8* -10.92 -24.3*
+   3       N  -5.90* -3.687 -9.62* -31.8* -16.51 -28.6*
+
+Time =  1.008749E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.462 -0.473 -7.43* -26.3* -7.673 -21.2*
+   2       N  -2.826 -1.118 -9.19* -28.4* -11.48 -24.9*
+   3       N  -6.55* -4.360 -10.2* -31.7* -16.49 -29.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000  1.592e-010  1.630e-025  1.592e-010  7.625e-013  1.600e-010
+gate           3.439e-001  0.000e+000  0.000e+000  0.000e+000 -2.645e-009 -2.645e-009
+drain          5.000e-002  2.485e-009  5.380e-024  2.485e-009 -6.879e-016  2.485e-009
+Total                                                                      2.369e-019
+
+Time for bias point:   1.38 sec. 
+Total time:           53.68 sec. 
+  
+
+Next time step =  2.950157E-10 sec.
+
+Time =  1.008921E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.306 -0.317 -7.19* -25.97 -7.363 -20.8*
+   2       N  -2.541 -0.718 -8.83* -27.8* -10.83 -24.2*
+   3       N  -5.98* -3.736 -9.24* -31.8* -16.69 -28.3*
+
+Time =  1.009044E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.456 -0.467 -7.23* -26.3* -7.664 -21.1*
+   2       N  -2.873 -1.103 -8.88* -28.5* -11.43 -24.7*
+   3       N  -6.62* -4.406 -9.85* -31.8* -16.58 -29.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000  3.739e-010  1.656e-025  3.739e-010  7.629e-013  3.746e-010
+gate           3.217e-001  0.000e+000  0.000e+000  0.000e+000 -2.627e-009 -2.627e-009
+drain          5.000e-002  2.252e-009  5.632e-024  2.252e-009 -3.106e-016  2.252e-009
+Total                                                                      1.177e-017
+
+Time for bias point:   1.25 sec. 
+Total time:           54.94 sec. 
+  
+
+Next time step =  3.004968E-10 sec.
+
+Time =  1.009220E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.297 -0.308 -6.96* -25.91 -7.349 -20.6*
+   2       N  -2.574 -0.693 -8.54* -27.8* -10.81 -23.9*
+   3       N  -6.03* -3.768 -8.84* -31.8* -16.48 -28.0*
+
+Time =  1.009344E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.448 -0.458 -6.98* -26.2* -7.650 -20.8*
+   2       N  -2.894 -1.082 -8.55* -28.4* -11.44 -24.4*
+   3       N  -6.68* -4.436 -9.47* -31.8* -16.52 -29.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000  4.675e-010  1.672e-025  4.675e-010  7.636e-013  4.683e-010
+gate           2.992e-001  0.000e+000  0.000e+000  0.000e+000 -2.612e-009 -2.612e-009
+drain          5.000e-002  2.144e-009  5.888e-024  2.144e-009 -1.373e-016  2.144e-009
+Total                                                                     -6.575e-018
+
+Time for bias point:   1.32 sec. 
+Total time:           56.26 sec. 
+  
+
+Next time step =  3.079271E-10 sec.
+
+Time =  1.009524E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.287 -0.297 -6.70* -25.88 -7.331 -20.4*
+   2       N  -2.589 -0.661 -8.23* -27.7* -10.85 -23.5*
+   3       N  -6.07* -3.785 -8.45* -31.8* -16.36 -27.7*
+
+Time =  1.009652E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.437 -0.447 -6.70* -26.2* -7.633 -20.5*
+   2       N  -2.911 -1.055 -8.23* -28.4* -11.52 -24.1*
+   3       N  -6.71* -4.451 -9.09* -31.8* -16.32 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000  5.058e-010  1.682e-025  5.058e-010  7.643e-013  5.066e-010
+gate           2.761e-001  0.000e+000  0.000e+000  0.000e+000 -2.600e-009 -2.600e-009
+drain          5.000e-002  2.093e-009  6.149e-024  2.093e-009 -5.879e-017  2.093e-009
+Total                                                                     -7.691e-018
+
+Time for bias point:   1.30 sec. 
+Total time:           57.58 sec. 
+  
+
+Next time step =  3.183676E-10 sec.
+
+Time =  1.009838E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.272 -0.282 -6.39* -25.90 -7.306 -20.1*
+   2       N  -2.600 -0.618 -7.94* -27.7* -10.94 -23.1*
+   3       N  -6.09* -3.780 -8.06* -31.8* -16.58 -27.4*
+
+Time =  1.009970E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.423 -0.432 -6.39* -26.3* -7.608 -20.2*
+   2       N  -2.924 -1.019 -7.93* -28.4* -11.58 -23.8*
+   3       N  -6.74* -4.444 -8.73* -31.8* -16.26 -28.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000  5.192e-010  1.689e-025  5.192e-010  7.651e-013  5.200e-010
+gate           2.522e-001  0.000e+000  0.000e+000  0.000e+000 -2.589e-009 -2.589e-009
+drain          5.000e-002  2.069e-009  6.417e-024  2.069e-009 -2.360e-017  2.069e-009
+Total                                                                      8.477e-018
+
+Time for bias point:   1.22 sec. 
+Total time:           58.80 sec. 
+  
+
+Next time step =  3.340012E-10 sec.
+
+Time =  1.010166E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.071 -1.075 -6.15* -27.6* -8.902 -20.6*
+   2       N  -4.234 -2.436 -8.77* -31.0* -14.19 -26.0*
+   3       N  -9.34* -7.11* -11.5* -31.8* -16.50 -30.6*
+
+Time =  1.010304E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -4.406 -3.293 -6.30* -31.8* -16.27 -23.9*
+   2       N  -11.3* -8.36* -12.0* -31.8* -16.59 -30.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -4.675e-011  1.681e-025 -4.675e-011 -4.538e-014 -4.680e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000  1.623e-010  1.623e-010
+drain          5.000e-002 -1.155e-010  6.682e-024 -1.155e-010  1.341e-014 -1.155e-010
+Total                                                                     -7.348e-018
+
+Time for bias point:   1.23 sec. 
+Total time:            1.00 min. 
+  
+
+Next time step =  6.040866E-10 sec.
+
+Time =  1.010658E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.996 -3.701 -5.91* -31.7* -15.79 -23.2*
+   2       N  -10.7* -8.17* -11.3* -31.8* -16.67 -30.4*
+
+Time =  1.010908E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -4.147 -4.382 -6.09* -31.8* -16.13 -23.5*
+   2       N  -11.0* -8.73* -11.6* -31.8* -16.48 -30.1*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.325e-011  1.665e-025 -1.325e-011 -1.324e-016 -1.325e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -2.350e-013 -2.350e-013
+drain          5.000e-002  1.349e-011  7.149e-024  1.349e-011 -6.681e-016  1.349e-011
+Total                                                                     -4.356e-018
+
+Time for bias point:   1.04 sec. 
+Total time:            1.02 min. 
+  
+
+Next time step =  1.208173E-09 sec.
+
+Time =  1.011616E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.696 -3.706 -5.69* -31.7* -15.26 -22.6*
+   2       N  -10.2* -7.70* -10.8* -31.9* -16.36 -30.3*
+
+Time =  1.012117E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.847 -3.857 -5.89* -31.9* -15.59 -23.0*
+   2       N  -10.5* -8.01* -11.1* -31.9* -16.58 -30.2*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.326e-011  1.638e-025 -1.326e-011 -2.013e-019 -1.326e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -2.289e-013 -2.289e-013
+drain          5.000e-002  1.349e-011  8.051e-024  1.349e-011  7.531e-021  1.349e-011
+Total                                                                      6.987e-018
+
+Time for bias point:   0.90 sec. 
+Total time:            1.03 min. 
+  
+
+Next time step =  2.416346E-09 sec.
+
+Time =  1.013532E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.396 -3.407 -5.52* -31.9* -14.73 -22.1*
+   2       N  -9.60* -7.11* -10.3* -31.9* -16.41 -29.9*
+
+Time =  1.014533E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.548 -3.558 -5.77* -31.8* -15.08 -22.5*
+   2       N  -9.93* -7.41* -10.7* -31.8* -16.53 -29.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.327e-011  1.601e-025 -1.327e-011 -1.842e-019 -1.327e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -2.239e-013 -2.239e-013
+drain          5.000e-002  1.349e-011  9.729e-024  1.349e-011  1.703e-021  1.349e-011
+Total                                                                     -1.214e-017
+
+Time for bias point:   0.91 sec. 
+Total time:            1.05 min. 
+  
+
+Next time step =  4.832693E-09 sec.
+
+Time =  1.017364E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.098 -3.109 -5.45* -31.1* -14.24 -21.8*
+   2       N  -9.06* -6.51* -9.86* -31.8* -16.57 -29.7*
+
+Time =  1.019366E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.250 -3.261 -5.73* -31.4* -14.60 -22.2*
+   2       N  -9.39* -6.81* -10.3* -31.8* -16.54 -29.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.329e-011  1.558e-025 -1.329e-011 -1.658e-019 -1.329e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -2.170e-013 -2.170e-013
+drain          5.000e-002  1.351e-011  1.264e-023  1.351e-011  1.868e-021  1.351e-011
+Total                                                                     -7.516e-018
+
+Time for bias point:   0.89 sec. 
+Total time:            1.06 min. 
+  
+
+Next time step =  9.665386E-09 sec.
+
+Time =  1.025027E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.802 -2.813 -5.41* -30.3* -13.77 -21.4*
+   2       N  -8.53* -5.92* -9.46* -31.8* -16.52 -29.6*
+
+Time =  1.029031E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.955 -2.967 -5.63* -30.6* -14.14 -21.7*
+   2       N  -8.88* -6.23* -9.82* -31.9* -16.63 -29.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.333e-011  1.508e-025 -1.333e-011 -1.447e-019 -1.333e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -2.072e-013 -2.072e-013
+drain          5.000e-002  1.354e-011  1.705e-023  1.354e-011  1.954e-021  1.354e-011
+Total                                                                     -8.124e-018
+
+Time for bias point:   0.82 sec. 
+Total time:            1.08 min. 
+  
+
+Next time step =  1.933077E-08 sec.
+
+Time =  1.040355E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.509 -2.521 -5.22* -29.3* -13.32 -20.9*
+   2       N  -8.03* -5.33* -8.92* -31.8* -16.42 -29.4*
+
+Time =  1.048362E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.665 -2.677 -5.38* -29.7* -13.71 -21.1*
+   2       N  -8.39* -5.65* -9.21* -31.8* -16.52 -29.5*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.340e-011  1.425e-025 -1.340e-011 -1.211e-019 -1.340e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -1.935e-013 -1.935e-013
+drain          5.000e-002  1.359e-011  2.215e-023  1.359e-011  1.968e-021  1.359e-011
+Total                                                                      1.536e-017
+
+Time for bias point:   1.01 sec. 
+Total time:            1.09 min. 
+  
+
+Next time step =  3.866154E-08 sec.
+
+Time =  1.071009E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.222 -2.235 -4.945 -28.3* -12.91 -20.2*
+   2       N  -7.56* -4.765 -8.28* -31.8* -16.59 -28.9*
+   3       N  -13.9* -13.2* -14.8* -31.8* -16.48 -29.2*
+
+Time =  1.087023E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.383 -2.397 -5.12* -28.7* -13.31 -20.5*
+   2       N  -7.95* -5.09* -8.59* -31.7* -16.46 -28.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.354e-011  1.269e-025 -1.354e-011 -9.651e-020 -1.354e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -1.746e-013 -1.746e-013
+drain          5.000e-002  1.371e-011  2.554e-023  1.371e-011  1.909e-021  1.371e-011
+Total                                                                     -2.393e-017
+
+Time for bias point:   1.15 sec. 
+Total time:            1.11 min. 
+  
+
+Next time step =  7.732309E-08 sec.
+
+Time =  1.132318E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.947 -1.962 -4.690 -27.3* -12.54 -19.6*
+   2       N  -7.14* -4.222 -7.68* -31.8* -16.42 -28.1*
+   3       N  -13.2* -12.4* -13.7* -31.8* -16.49 -28.9*
+
+Time =  1.164346E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.116 -2.134 -4.869 -27.7* -12.97 -20.0*
+   2       N  -7.54* -4.564 -8.00* -31.8* -16.57 -28.9*
+   3       N  -13.6* -13.4* -14.4* -31.9* -16.50 -29.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.378e-011  9.842e-026 -1.378e-011 -7.206e-020 -1.378e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -1.490e-013 -1.490e-013
+drain          5.000e-002  1.393e-011  2.578e-023  1.393e-011  1.756e-021  1.393e-011
+Total                                                                     -1.773e-017
+
+Time for bias point:   1.33 sec. 
+Total time:            1.14 min. 
+  
+
+Next time step =  1.546462E-07 sec.
+
+Time =  1.254936E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.694 -1.713 -4.457 -26.4* -12.24 -19.1*
+   2       N  -6.48* -3.728 -7.13* -31.0* -16.66 -26.6*
+   3       N  -11.6* -11.2* -12.7* -31.9* -16.57 -29.0*
+
+Time =  1.318993E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.881 -1.903 -4.653 -26.9* -12.71 -19.4*
+   2       N  -6.78* -4.106 -7.49* -31.7* -16.58 -27.2*
+   3       N  -12.3* -11.8* -13.5* -31.9* -16.56 -28.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.420e-011  4.830e-026 -1.420e-011 -4.848e-020 -1.420e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -1.151e-013 -1.151e-013
+drain          5.000e-002  1.432e-011  2.452e-023  1.432e-011  1.476e-021  1.432e-011
+Total                                                                     -1.761e-017
+
+Time for bias point:   1.18 sec. 
+Total time:            1.16 min. 
+  
+
+Next time step =  3.092923E-07 sec.
+
+Time =  1.500172E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.486 -1.511 -4.268 -25.64 -12.04 -18.6*
+   2       N  -5.60* -3.329 -6.70* -29.4* -16.64 -25.0*
+   3       N  -10.1* -9.73* -11.8* -31.9* -16.62 -29.1*
+
+Time =  1.628285E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.709 -1.737 -4.497 -26.1* -12.60 -19.0*
+   2       N  -5.99* -3.779 -7.14* -30.2* -16.57 -25.8*
+   3       N  -10.9* -10.5* -12.7* -31.9* -16.69 -28.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.484e-011 -3.202e-026 -1.484e-011 -2.675e-020 -1.484e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -7.331e-014 -7.331e-014
+drain          5.000e-002  1.492e-011  2.263e-023  1.492e-011  1.035e-021  1.492e-011
+Total                                                                     -7.290e-018
+
+Time for bias point:   1.31 sec. 
+Total time:            1.18 min. 
+  
+
+Next time step =  6.185847E-07 sec.
+
+Time =  1.990643E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.371 -1.402 -4.169 -24.82 -12.05 -18.3*
+   2       N  -4.996 -3.120 -6.48* -28.2* -16.55 -24.0*
+   3       N  -8.95* -8.99* -11.1* -31.9* -16.57 -28.3*
+
+Time =  2.246870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.670 -1.704 -4.476 -25.34 -12.77 -18.9*
+   2       N  -5.55* -3.719 -7.08* -29.4* -16.49 -25.1*
+   3       N  -10.1* -10.2* -12.3* -31.7* -16.63 -28.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.560e-011 -1.344e-025 -1.560e-011 -9.846e-021 -1.560e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -3.130e-014 -3.130e-014
+drain          5.000e-002  1.563e-011  2.020e-023  1.563e-011  4.882e-022  1.563e-011
+Total                                                                      8.140e-018
+
+Time for bias point:   1.44 sec. 
+Total time:            1.20 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  2.832656E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.516 -1.554 -4.340 -24.62 -12.61 -18.6*
+   2       N  -5.11* -3.424 -6.82* -28.3* -16.62 -24.3*
+   3       N  -9.13* -9.56* -11.4* -31.9* -16.52 -28.6*
+
+Time =  3.246870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -1.911 -1.951 -4.750 -25.37 -13.50 -19.4*
+   2       N  -5.89* -4.214 -7.63* -29.9* -16.50 -25.9*
+   3       N  -10.7* -11.1* -13.0* -31.8* -16.52 -28.6*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.607e-011 -2.028e-025 -1.607e-011 -2.196e-021 -1.607e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -7.846e-015 -7.846e-015
+drain          5.000e-002  1.608e-011  1.857e-023  1.608e-011  1.306e-022  1.608e-011
+Total                                                                      3.569e-018
+
+Time for bias point:   1.33 sec. 
+Total time:            1.23 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  3.832656E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.049 -2.093 -4.920 -25.63 -13.94 -19.7*
+   2       N  -6.17* -4.495 -7.92* -30.4* -16.34 -26.5*
+   3       N  -11.3* -11.7* -13.6* -31.9* -16.47 -28.6*
+
+Time =  4.246870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.444 -2.488 -5.33* -26.4* -14.79 -20.5*
+   2       N  -6.96* -5.28* -8.71* -31.8* -16.37 -28.0*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.620e-011 -2.215e-025 -1.620e-011 -5.597e-022 -1.620e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -2.091e-015 -2.091e-015
+drain          5.000e-002  1.620e-011  1.813e-023  1.620e-011  3.540e-023  1.620e-011
+Total                                                                      2.134e-018
+
+Time for bias point:   1.12 sec. 
+Total time:            1.24 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  4.832656E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.581 -2.627 -5.49* -26.7* -15.16 -20.8*
+   2       N  -7.25* -5.56* -8.99* -31.7* -16.71 -28.5*
+
+Time =  5.246870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -2.974 -3.021 -5.89* -27.5* -15.99 -21.6*
+   2       N  -8.04* -6.35* -9.79* -31.8* -16.51 -28.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.623e-011 -2.266e-025 -1.623e-011 -1.496e-022 -1.623e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -5.740e-016 -5.740e-016
+drain          5.000e-002  1.624e-011  1.801e-023  1.624e-011  9.894e-024  1.624e-011
+Total                                                                      3.660e-018
+
+Time for bias point:   1.05 sec. 
+Total time:            1.26 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  5.832656E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.109 -3.156 -6.05* -27.7* -16.33 -21.9*
+   2       N  -8.32* -6.61* -10.1* -31.9* -16.52 -28.5*
+
+Time =  6.246870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.500 -3.547 -6.45* -28.5* -16.46 -22.6*
+   2       N  -9.10* -7.40* -10.9* -31.8* -16.65 -28.4*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.624e-011 -2.280e-025 -1.624e-011 -4.126e-023 -1.624e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -1.613e-016 -1.613e-016
+drain          5.000e-002  1.624e-011  1.797e-023  1.624e-011  2.819e-024  1.624e-011
+Total                                                                     -9.639e-018
+
+Time for bias point:   0.94 sec. 
+Total time:            1.28 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  6.832656E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -3.631 -3.679 -6.59* -28.8* -16.55 -22.9*
+   2       N  -9.37* -7.66* -11.1* -31.9* -16.53 -28.4*
+
+Time =  7.246870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -4.020 -4.068 -6.99* -29.5* -16.58 -23.7*
+   2       N  -10.2* -8.43* -11.9* -31.8* -16.63 -28.3*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.284e-025 -1.625e-011 -1.170e-023 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -4.626e-017 -4.626e-017
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011  8.014e-025  1.625e-011
+Total                                                                      1.323e-017
+
+Time for bias point:   0.91 sec. 
+Total time:            1.29 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  7.832656E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -4.148 -4.197 -7.13* -29.8* -16.45 -24.0*
+   2       N  -10.4* -8.69* -12.2* -31.9* -16.51 -28.5*
+
+Time =  8.246870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -4.535 -4.584 -7.53* -30.6* -16.51 -24.8*
+   2       N  -11.2* -9.46* -13.0* -31.9* -16.49 -28.7*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.285e-025 -1.625e-011 -3.373e-024 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -1.346e-017 -1.346e-017
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011  2.695e-025  1.625e-011
+Total                                                                      4.799e-019
+
+Time for bias point:   1.11 sec. 
+Total time:            1.31 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  8.832656E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -4.661 -4.711 -7.67* -30.8* -16.43 -25.0*
+   2       N  -11.5* -9.72* -13.2* -31.8* -16.38 -28.6*
+
+Time =  9.246870E-06     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -5.05* -5.10* -8.06* -31.6* -16.52 -25.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.285e-025 -1.625e-011 -9.883e-025 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -3.964e-018 -3.964e-018
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011  1.158e-025  1.625e-011
+Total                                                                      5.140e-018
+
+Time for bias point:   0.74 sec. 
+Total time:            1.33 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  9.832656E-06     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -5.17* -5.22* -8.20* -31.8* -16.41 -26.1*
+
+Time =  1.024687E-05     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -5.55* -5.61* -8.59* -31.8* -16.54 -26.8*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -2.925e-025 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -1.179e-018 -1.179e-018
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011  4.101e-026  1.625e-011
+Total                                                                     -7.690e-018
+
+Time for bias point:   0.57 sec. 
+Total time:            1.34 min. 
+  
+
+Next time step =  1.000000E-06 sec.
+
+Time =  1.068804E-05     (TR)  
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -5.77* -5.82* -8.82* -31.7* -16.42 -27.3*
+
+Time =  1.100000E-05     (BDF) 
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -6.10* -6.15* -9.15* -31.8* -16.48 -27.9*
+
+Electrode       Va(V)        In(A)       Ip(A)       Ic(A)       Id(A)       It(A)
+=====================================================================================
+source         0.000e+000 -1.625e-011 -2.286e-025 -1.625e-011 -1.219e-025 -1.625e-011
+gate           2.500e-001  0.000e+000  0.000e+000  0.000e+000 -4.891e-019 -4.891e-019
+drain          5.000e-002  1.625e-011  1.796e-023  1.625e-011 -1.648e-026  1.625e-011
+Total                                                                     -1.599e-017
+
+Time for bias point:   0.53 sec. 
+Total time:            1.34 min. 
+  
+ATLAS> log off
+ATLAS> save outf=05_pulse_return.str
+
+MASTER format file written to 05_pulse_return.str at Wed Dec 23 15:38:37 2026
+
+ATLAS> quit

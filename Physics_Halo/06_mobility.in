@@ -1,0 +1,25 @@
+# 06_mobility: 40 nm GAA Halo, source grounded, bias in volts
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print
+method newton trap
+output e.mobility h.mobility
+solve init
+save outf=06_mobility_eq.str
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+log outf=06_mobility_bias.log
+solve vgate=0
+solve vgate=0.05 vstep=0.05 vfinal=1 name=gate
+save outf=06_mobility_linear.str
+solve vdrain=0.10 vstep=0.05 vfinal=1 name=drain
+save outf=06_mobility_on.str
+log off
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05 vstep=0.05 vfinal=1 name=drain
+save outf=06_mobility_off.str
+quit

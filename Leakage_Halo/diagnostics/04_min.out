@@ -1,0 +1,850 @@
+
+*** this is deckbuild version UNKNOWN ***
+
+# 04_min | 40 nm wire | VGS=0 unless swept
+go atlas
+
+
+                                   A T L A S
+
+            Version:  atlas 5.32.1.R (Fri Jun 18 07:51:00 PDT 2021)
+
+                           Copyright (c) 1984 - 2021
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : not licensed
+
+                  BLAZE BUNDLE                    : not licensed
+
+                  TFT BUNDLE                      : not licensed
+
+                  ORGANIC BUNDLE                  : not licensed
+
+                  DEVICE3D BUNDLE                 : not licensed
+
+                  TFT3D BUNDLE                    : not licensed
+
+               ======================================================
+
+                           Wed Dec 23 15:28:20 2026
+
+                       Executing on host: LAPTOP-KDHM363V
+                     Current SFLM Server: 127.0.0.1:3162/
+
+
+
+ATLAS> mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+	####################################################
+	######                                        ######
+	######           Running on 1 CPU             ######
+	######           24 CPUs available            ######
+	######                                        ######
+	####################################################
+
+Reading MASTER format file ../GAA_Halo/xj_06_process.str from ATHENA.
+ Read 2283 nodes.
+ Read 4353 triangles.
+ Read 5 regions.
+ Read 3 electrodes.
+ 4713382 net bytes allocated during read.
+
+Electrode bias information:
+ V(  source  ) =  0.000000E+00
+ V(   gate   ) =  0.000000E+00
+ V(  drain   ) =  0.000000E+00
+
+Electrode geometry information: 
+ No.  Name       x.min      x.max      y.min      y.max
+   1 source      0.000E+00  6.599E-03 -6.000E-03  0.000E+00
+   2 gate        1.000E-02  1.800E-02  2.000E-02  6.000E-02
+   3 drain       5.500E-02  8.000E-02  5.600E-02  6.200E-02
+ATLAS> contact name=gate workfun=4.55
+
+Mesh
+ Type:               cylindrical
+ Total grid points:  2283
+ Total triangles  :  4353
+ Obtuse triangles :  78  (1.79187 %)
+ATLAS> models conmob fldmob srh fermi bgn temp=300 print bbt.std
+ATLAS> impact selb jnx.min=1 jny.min=1 jpx.min=1 jpy.min=1
+ATLAS> method newton trap maxtrap=3
+
+
+CONSTANTS:
+ Boltzmann's constant  = 1.38066e-023 J/K
+ Elementary charge     = 1.60219e-019 C
+ Permitivity in vacuum = 8.85419e-014 F/cm
+ Temperature           = 300 K
+ Thermal voltage       = 0.025852 V
+
+REGIONAL MATERIAL PARAMETERS:
+ Region       :        1         2         3         4         5   
+ Material     :    Silicon      SiO2 Polysilicon  Aluminum  Aluminum 
+ Type         :    semicond. insulator   metal     metal     metal  
+
+ Average Composition Fraction 
+ X-composition:         0         0         0         0         0 
+ Y-composition:         0         0         0         0         0 
+
+ Band Parameters
+ Epsilon      :      11.8       3.9                               
+ Eg (eV)      :      1.08         9                               
+ Chi (eV)     :      4.17       0.9                               
+ Nc (per cc)  :  2.8e+019                                         
+ Nv (per cc)  : 1.04e+019                                         
+ ni (per cc)  : 1.45e+010                                         
+
+ Bandgap Temperature Dependent Parameters 
+ eg300 (eV)   :      1.08                                         
+ egalpha(eV/K):  0.000473                                         
+ egbeta (K)   :       636                                         
+
+ Bandgap Narrowing Parameters 
+ bgn.e (eV)   :     0.009                                         
+ bgn.n (/cc)  :    1e+017                                         
+ bgn.c        :       0.5                                         
+ ubgn.b       :  3.1e+012                                         
+ ubgn.c       :  3.9e-005                                         
+ bgn.shnk.me  :     0.321                                         
+ bgn.shnk.mh  :     0.346                                         
+ bgn.shnk.eps :      11.7                                         
+ bgn.shnk.ge  :        12                                         
+ bgn.shnk.gh  :         4                                         
+ bgn.lind.anc :   0.00974                                         
+ bgn.lind.bnc :   0.00139                                         
+ bgn.lind.anv :    0.0127                                         
+ bgn.lind.bnv :    0.0014                                         
+ bgn.lind.apc :    0.0114                                         
+ bgn.lind.bpc :   0.00205                                         
+ bgn.lind.apv :    0.0111                                         
+ bgn.lind.bpv :   0.00206                                         
+ bgn.lind.cpv :         0                                         
+ bgn.lind.nd  :    1e+018                                         
+ bgn.lind.na  :    1e+018                                         
+
+ Effective Richardson Constants
+ An*          :       110                                         
+ Ap*          :        30                                         
+
+ Recombination Parameters
+ taun0        :    1e-007                                         
+ taup0        :    1e-007                                         
+ etrap        :         0                                         
+ lt.taun      :         0                                         
+ lt.taup      :         0                                         
+ augn         :  2.8e-031                                         
+ augp         :  9.9e-032                                         
+ augkn        :         0                                         
+ augkp        :         0                                         
+ copt         :         0                                         
+
+ Impact Ionization Model Parameters (Selberherr model)
+ an1          : 7.03e+005                                         
+ an2          : 7.03e+005                                         
+ ap1          : 6.71e+005                                         
+ ap2          : 1.58e+006                                         
+ bn1          : 1.23e+006                                         
+ bn2          : 1.23e+006                                         
+ bp1          : 1.69e+006                                         
+ bp2          : 2.04e+006                                         
+ betan        :         1                                         
+ betap        :         1                                         
+ egran        :    4e+005                                         
+ a.nt         :     0.588                                         
+ b.nt         :     0.248                                         
+ m.ant        :         1                                         
+ m.bnt        :         1                                         
+ a.pt         :     0.588                                         
+ b.pt         :     0.248                                         
+ m.apt        :         1                                         
+ m.bpt        :         1                                         
+
+ Band-to-band tunneling Parameters
+ bb.a         : 9.66e+018                                         
+ bb.b         :    3e+007                                         
+ bb.gamma     :         2                                         
+ mass.tunnel  :      0.25                                         
+ me.tunnel    :     0.322                                         
+ mh.tunnel    :     0.549                                         
+
+ Thermal Velocities
+ vn (cm/s)    : 1.08e+007                                         
+ vp (cm/s)    :  1.3e+007                                         
+
+ Saturation Velocities
+ vsatn (cm/s) : 1.03e+007                                         
+ vsatp (cm/s) : 1.03e+007                                         
+
+ Piezoelectric Parameters
+ e33 (C/m^2)  :         0                                         
+ e31 (C/m^2)  :         0                                         
+ Psp (C/m^2)  :         0                                         
+ Alattice (Å) :      5.43         0                               
+
+REGIONAL MODEL FLAGS:
+ Region:          1    2    3    4    5 
+ SRH              T                      
+ consrh           F                      
+ klasrh           F                      
+ schsrh           F                      
+ Auger            F                      
+ klaaug           F                      
+ picaug           F                      
+ hnsaug           F                      
+ auggen           F                      
+ kerraug          F                      
+ richteraug       F                      
+ optr             F                      
+ optr.gb          F                      
+ bgn(std/kla)     T                      
+ ubgn             F                      
+ bgn.alamo        F                      
+ bgn.bennett      F                      
+ bgn.schenk       F                      
+ bgn.lind         F                      
+ bgn.persson      F                      
+ incomplete       F                      
+ inc.two_level    F                      
+ inc.ion          F                      
+ ioniz            F                      
+ inc.cryo         F                      
+ bbt              T                      
+ bbtauto          F                      
+ bbthurkx         F                      
+ bbtkane          F                      
+ bbtschenk        F                      
+ bbtheigl         F                      
+ bbtnonlocal      F                      
+ tat(local)       F                      
+ tatnonlocal      F                      
+ tat(coulombic)   F                      
+ impact           T                      
+ Boltzmann        F                      
+ Fermi-Dirac      T                      
+ cubic35          F                      
+
+Gain and Rsp scaling
+  Gain scale factor  :         1         1 
+  Rsp scale factor   :         1         1 
+
+
+REGIONAL MOBILITY MODEL SUMMARY:
+
+  Region #1:
+
+    Model for Electrons:
+
+      Concentration Dependent Mobility
+      @ Temperature =     300 Kelvin 
+      Using built-in model (refer to manual).
+
+      Parallel Field Dependent Mobility
+        Using parallel field model.
+          Using built-in Silicon model for Vsat.
+          alpha = 2.4e+007
+          theta = 0.8
+          tnom = 600
+          beta (@300K) = 2
+
+
+    Model for Holes:
+
+      Concentration Dependent Mobility
+      @ Temperature =     300 Kelvin 
+      Using built-in model (refer to manual).
+
+      Parallel Field Dependent Mobility
+        Using parallel field model.
+          Using built-in Silicon model for Vsat.
+          alpha = 2.4e+007
+          theta = 0.8
+          tnom = 600
+          beta (@300K) = 1
+
+
+
+Contacts:
+Name         Num  Work fn    Resist.    Capacit.   Induct.
+                   (eV)      (Ohms)     (Farads)   (Henries)
+source        1     0.000   0.000E+00  0.000E+00  0.000E+00
+gate          2     4.550   0.000E+00  0.000E+00  0.000E+00
+drain         3     0.000   0.000E+00  0.000E+00  0.000E+00
+  
+ATLAS> solve init
+
+Starting module:   SPISCES                        
+
+
+Obtaining static solution:
+
+
+init           psi    psi 
+direct          x     rhs 
+   i    j  m  -5.00* -26.0*
+---------------------------
+   1    1  G  -0.903 -16.42
+   1    2  G  -0.845 -16.46
+   1    3  G  -0.778 -16.46
+   1    4  G  -0.699 -16.55
+   1    5  G  -0.602 -16.65
+   1    6  G  -0.477 -16.78
+   1    7  G  -0.301 -16.96
+   1    8  G  -0.086 -17.29
+   1    9  G   0.083 -17.85
+   1   10  G  -0.265 -19.04
+   1   11  G  -1.270 -20.38
+   1   12  G  -2.953 -22.15
+   1   13  G  -6.40* -25.62
+  
+ATLAS> solve vdrain=0.01
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.01        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.007 -0.655 -16.81 -3.149 -5.084
+   2       N   2.000  1.908  5.565 -16.77 -2.693 -4.731
+   3       N   2.000  3.685  8.958 -15.93 -1.892  0.542
+   4       N   2.000  6.286  9.237 -15.08  1.029  1.751
+   5       N   2.000  8.490  10.14 -13.78  3.078  2.957
+   6       N   2.000  9.686  10.58 -14.44  2.880  3.157
+   7       N   2.000  9.779  10.06 -13.38  3.298  3.538
+   8       N   2.000  10.65  10.87 -12.27  4.718  5.163
+   9       N   2.000  11.38  9.839 -12.20  5.238  5.309
+  10       N   2.000  8.994  9.785 -12.18  5.295  5.437
+  11       N   2.000  10.44  10.36 -12.48  7.349  7.234
+  12       N   2.000  10.32  9.498 -12.79  6.528  6.417
+  13       N   2.000  10.85  9.587 -12.50  6.463  6.377
+  14       N   2.000  7.922  10.77 -12.23  7.518  7.434
+  15       N   2.000  5.240  6.980 -11.84  7.830  7.716
+  16       N   2.000  6.467  8.412 -11.92  7.362  7.250
+  17       N   2.000  6.038  5.185 -11.98  7.612  7.498
+  18       N   2.000  9.966  4.998 -12.28  7.473  7.355
+  19       N   2.000  3.892  3.928 -12.82  7.071  6.953
+  20       N   2.000  4.768  4.694 -13.09  7.335  7.220
+  21       N   2.000  9.869  7.148 -13.12  7.074  6.957
+  22       N   2.000  3.671  3.688 -12.09  7.540  7.423
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.005       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   0.722 -0.283 -0.655 -19.47 -4.041 -12.08
+   2       N   0.774 -0.227  5.022 -31.8* -7.692 -6.374
+   3       N  -0.313 -0.949  0.675 -31.8* -10.74 -7.071
+   4       N  -0.660 -1.556  0.713 -31.8* -10.91 -8.424
+   5       N  -0.286 -1.249 -0.301 -20.70 -10.31 -8.187
+   6       N  -1.637 -2.228 -0.301 -20.85 -12.59 -8.444
+   7       N  -1.562 -2.542 -0.301 -21.04 -12.90 -8.757
+   8       N  -1.349 -2.359 -0.301 -21.33 -12.53 -9.091
+   9       N  -1.180 -2.188 -0.500 -31.9* -12.19 -10.77
+  10       N  -0.871 -1.872  0.851 -31.9* -11.56 -8.840
+  11       N  -0.576 -1.566 -0.301 -20.92 -10.94 -9.185
+  12       N  -1.294 -2.194 -0.301 -21.19 -12.26 -9.605
+  13       N  -1.067 -2.074 -0.452 -31.8* -11.96 -10.13
+  14       N  -0.926 -1.926  0.678 -31.9* -11.67 -8.952
+  15       N  -0.598 -1.588 -0.301 -20.94 -10.99 -9.180
+  16       N  -1.290 -2.200 -0.301 -21.22 -12.27 -9.598
+  17       N  -1.070 -2.077 -0.641 -31.9* -11.97 -10.35
+  18       N  -0.898 -1.897  0.660 -31.9* -11.61 -8.897
+  19       N  -0.573 -1.562 -0.301 -20.92 -10.94 -9.127
+  20       N  -1.324 -2.216 -0.301 -21.17 -12.31 -9.516
+  21       N  -1.100 -2.108 -0.189 -31.9* -12.03 -9.907
+  22       N  -0.973 -1.975  0.897 -31.9* -11.77 -9.042
+  23       N  -0.662 -1.655 -0.301 -20.99 -11.12 -9.360
+  24       N  -1.194 -2.140 -0.301 -21.38 -12.13 -9.924
+  25       N  -0.969 -1.974  0.166 -31.8* -11.77 -9.460
+  
+ Warning: Newton algorithm did not converge in           25  iterations.
+  
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.0025      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.479 -1.199  4.326 -31.9* -4.946 -8.047
+   2       N   1.152  0.191  1.829 -31.9* -7.403 -5.075
+   3       N   2.000  4.859  4.434 -17.07 -3.739 -2.644
+   4       N   2.000  5.823  6.944 -13.70  0.998  0.275
+   5       N   2.000  7.386  6.459 -14.31  1.245  0.442
+   6       N   2.000  4.553  7.275 -14.62  0.888  0.461
+   7       N   2.000  4.538  8.769 -14.92  2.253  2.620
+   8       N   2.000  5.726  9.650 -14.38  3.733  3.686
+   9       N   2.000  5.667  11.37 -13.56  3.654  3.868
+  10       N   2.000  8.237  11.33 -12.89  4.654  5.025
+  11       N   2.000  10.34  8.968 -12.41  4.807  5.405
+  12       N   2.000  7.065  8.826 -12.07  6.552  6.471
+  13       N   2.000  7.845  9.846 -11.82  6.791  6.833
+  14       N   2.000  7.146  7.927 -12.89  7.063  7.003
+  15       N   2.000  7.289  9.528 -12.14  6.810  6.684
+  16       N   2.000  8.271  11.38 -12.44  7.576  7.460
+  17       N   2.000  6.902  7.789 -12.32  7.351  7.246
+  18       N   2.000  6.164  6.310 -12.46  6.897  6.820
+  19       N   2.000  5.796  9.466 -12.30  7.210  7.116
+  20       N   2.000  6.169  7.490 -12.46  7.314  7.264
+  21       N   2.000  5.460  7.300 -12.46  7.469  7.358
+  22       N   2.000  7.254  6.390 -12.27  6.766  7.091
+  23       N   2.000  8.118  4.272 -12.27  6.359  6.362
+  24       N   2.000  4.635  4.634 -12.27  6.739  6.626
+  25       N   2.000  4.836  4.805 -12.27  6.537  6.483
+  
+ Warning: Newton algorithm did not converge in           25  iterations.
+  
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.00125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.481 -1.485  4.324 -31.9* -5.858 -8.050
+   2       N  -0.519 -1.510 -0.001 -21.44 -10.82 -7.261
+   3       N  -2.231 -2.828  1.612 -31.9* -13.87 -10.14
+   4       N  -0.933 -1.934  0.718 -31.9* -11.68 -8.968
+   5       N  -0.614 -1.605 -0.301 -20.95 -11.02 -9.218
+   6       N  -1.267 -2.187 -0.301 -21.26 -12.24 -9.661
+   7       N  -1.047 -2.054 -0.830 -31.9* -11.92 -10.48
+   8       N  -1.080 -2.082 -0.301 -21.39 -11.97 -10.01
+   9       N  -0.952 -1.952  0.393 -31.9* -11.72 -9.402
+  10       N  -0.877 -1.877 -0.301 -21.20 -11.56 -9.932
+  11       N  -0.972 -1.964 -0.576 -31.7* -11.75 -10.24
+  12       N  -1.057 -2.059 -0.301 -21.37 -11.93 -10.00
+  13       N  -0.954 -1.954  0.328 -31.9* -11.73 -9.445
+  14       N  -0.892 -1.892 -0.301 -21.21 -11.59 -9.947
+  15       N  -0.968 -1.960 -0.399 -31.8* -11.74 -10.05
+  16       N  -1.032 -2.034 -0.301 -21.34 -11.88 -10.00
+  17       N  -0.955 -1.954  0.259 -31.8* -11.73 -9.489
+  18       N  -0.906 -1.907 -0.301 -21.22 -11.62 -9.959
+  19       N  -0.965 -1.958 -0.279 -31.8* -11.74 -9.928
+  20       N  -1.013 -2.014 -0.301 -21.33 -11.84 -9.997
+  21       N  -0.956 -1.954  0.199 -31.9* -11.73 -9.530
+  22       N  -0.919 -1.919 -0.301 -21.24 -11.65 -9.967
+  23       N  -0.963 -1.957 -0.197 -31.8* -11.74 -9.849
+  24       N  -0.998 -1.999 -0.301 -21.31 -11.81 -9.994
+  25       N  -0.956 -1.954  0.150 -31.8* -11.73 -9.564
+  
+ Warning: Newton algorithm did not converge in           25  iterations.
+  
+  
+ 
+Warning: Bias step cut back more than 3
+times.  Cannot trap.
+ 
+ATLAS> solve vdrain=0.025
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.025       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.010 -0.655 -15.66 -2.138 -3.635
+   2       N   2.000  3.362  9.306 -15.69 -1.780  0.295
+   3       N   2.000  3.078  6.691 -15.94 -1.494 -1.337
+   4       N   2.000  4.125  8.828 -15.29 -0.273  0.623
+   5       N   2.000  8.008  8.435 -14.80  2.192  2.606
+   6       N   2.000  8.248  10.90 -13.15  3.421  3.075
+   7       N   2.000  8.236  11.24 -12.68  4.396  5.610
+   8       N   2.000  10.18  11.38 -11.39  7.385  7.327
+   9       N   2.000  9.511  11.38 -11.50  7.321  7.326
+  10       N   2.000  8.883  11.38 -11.72  6.922  6.851
+  11       N   2.000  7.389  11.38 -11.95  7.304  7.308
+  12       N   2.000  9.108  11.13 -11.95  6.712  6.775
+  13       N   2.000  7.648  9.425 -12.09  7.377  7.299
+  14       N   2.000  8.008  10.09 -11.34  7.599  7.522
+  15       N   2.000  6.982  7.239 -12.25  7.370  7.341
+  16       N   2.000  9.340  10.50 -12.37  6.989  6.922
+  17       N   2.000  10.43  9.957 -12.37  7.950  7.839
+  18       N   2.000  9.465  7.919 -10.80  7.413  7.304
+  19       N   2.000  4.615  7.174 -12.37  7.263  7.214
+  20       N   2.000  8.157  8.269 -12.23  6.880  6.777
+  21       N   2.000  4.550  4.292 -12.13  6.422  6.381
+  22       N   2.000  8.582  4.179 -12.28  6.574  6.504
+  23       N   2.000  6.925  4.195 -12.20  6.769  6.984
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.0125      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.016 -0.655 -16.17 -2.869 -4.669
+   2       N   2.000  1.732  5.780 -16.62 -2.695 -4.300
+   3       N   2.000  3.905  9.689 -15.31 -0.882  0.936
+   4       N   2.000  5.474  8.595 -15.45 -0.583  2.199
+   5       N   2.000  8.330  9.617 -14.57  1.346  1.871
+   6       N   2.000  6.907  9.386 -14.06  1.766  1.954
+   7       N   2.000  7.873  10.86 -13.14  3.409  3.615
+   8       N   2.000  8.606  10.38 -12.93  3.741  4.160
+   9       N   2.000  10.87  10.55 -11.96  5.788  5.839
+  10       N   2.000  9.122  11.38 -10.75  7.389  7.587
+  11       N   2.000  7.120  11.38 -10.90  7.489  7.607
+  12       N   2.000  8.524  11.38 -10.90  7.378  7.520
+  13       N   2.000  6.403  9.306 -11.65  6.994  6.955
+  14       N   2.000  7.374  6.170 -11.96  6.585  6.537
+  15       N   2.000  8.220  8.586 -12.43  7.193  7.087
+  16       N   2.000  7.234  8.489 -12.12  6.739  6.631
+  17       N   2.000  6.083  6.065 -12.28  6.852  6.736
+  18       N   2.000  8.930  8.929 -12.28  7.585  7.469
+  19       N   2.000  8.230  8.140 -11.95  7.424  7.341
+  20       N   2.000  6.128  4.526 -11.95  7.601  7.517
+  21       N   2.000  5.931  5.775 -11.95  7.506  7.420
+  22       N   2.000  5.964  7.325 -11.95  7.108  7.021
+  23       N   2.000  5.510  4.321 -12.60  6.606  6.520
+  24       N   2.000  4.977  5.479 -12.60  6.707  6.622
+  25       N   2.000  4.954  4.850 -12.36  6.492  6.552
+  
+ Warning: Newton algorithm did not converge in           25  iterations.
+  
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.00625     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.036 -0.655 -17.18 -3.752 -7.152
+   2       N   2.000  3.329  2.682 -17.28 -5.488 -6.732
+   3       N   2.000  3.897  8.310 -16.68 -3.652 -1.377
+   4       N   2.000  6.366  4.924 -15.76 -1.940 -1.569
+   5       N   2.000  7.834  6.129 -15.07  0.556 -2.322
+   6       N   2.000  7.059  7.240 -14.96  0.927 -1.995
+   7       N   2.000  8.992  7.594 -14.07  2.612  2.244
+   8       N   2.000  8.405  9.459 -13.08  3.390  3.566
+   9       N   2.000  6.582  9.832 -13.25  3.448  3.593
+  10       N   2.000  8.493  10.93 -13.47  4.117  4.242
+  11       N   2.000  9.494  11.38 -12.45  5.835  5.757
+  12       N   2.000  10.39  11.38 -12.57  7.029  6.928
+  13       N   2.000  10.49  11.38 -12.73  7.185  7.093
+  14       N   2.000  8.964  10.75 -11.89  7.227  7.141
+  15       N   2.000  6.411  10.78 -12.20  7.165  7.081
+  16       N   2.000  6.568  11.38 -12.37  7.136  7.052
+  17       N   2.000  7.058  10.18 -12.67  7.236  7.184
+  18       N   2.000  6.068  9.976 -13.09  7.050  6.971
+  19       N   2.000  5.472  10.08 -12.84  6.889  6.838
+  20       N   2.000  4.591  3.703 -12.97  7.242  7.165
+  21       N   2.000  3.939  3.939 -12.86  7.720  7.630
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.003125    
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -0.478 -1.092  4.326 -31.9* -4.654 -8.046
+   2       N   1.315  0.354  1.991 -31.8* -7.061 -4.856
+   3       N   2.000  3.753 -0.001 -17.83 -4.582 -5.025
+   4       N   1.603  6.984  2.377 -17.57 -2.223 -5.464
+   5       N   2.000  3.996  3.532 -17.19 -3.014 -5.718
+
+Warning: Solution diverging. Potential update too large.
+ Update: 100 Vstep: 0.12088
+  
+ 
+Warning: Bias step cut back more than 3
+times.  Cannot trap.
+ 
+ATLAS> log outf=04_min.log
+ATLAS> solve vdrain=0.05 vstep=0.05 vfinal=3 name=drain cname=drain compl=1e-6
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.05        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.027 -0.655 -15.66 -1.899 -3.616
+   2       N   2.000  3.677  9.421 -13.94  2.061  1.558
+   3       N   2.000  5.812  9.457 -13.11  3.391  3.419
+   4       N   2.000  4.994  10.02 -13.23  2.844  3.143
+   5       N   2.000  6.611  10.13 -12.28  4.350  4.310
+   6       N   2.000  10.30  10.63 -12.58  6.334  6.154
+   7       N   2.000  10.14  11.38 -11.69  6.579  6.480
+   8       N   2.000  10.89  11.38 -12.07  7.130  7.052
+   9       N   2.000  10.95  11.38 -12.07  6.800  6.751
+  10       N   2.000  7.622  10.52 -12.07  6.179  6.385
+  11       N   2.000  10.45  10.51 -12.31  6.985  6.962
+  12       N   2.000  8.287  11.38 -11.34  7.516  7.435
+  13       N   2.000  8.999  5.880 -11.64  7.085  6.995
+  14       N   2.000  7.631  5.006 -11.74  6.528  6.490
+  15       N   2.000  4.148  4.351 -12.75  6.029  5.979
+  16       N   2.000  5.483  7.089 -12.98  6.482  6.390
+  17       N   2.000  4.264  4.325 -13.10  6.134  6.208
+  18       N   2.000  7.096  4.868 -13.06  6.699  6.615
+  19       N   2.000  3.616  3.616 -12.65  6.255  6.217
+  20       N   2.000  11.03  10.32 -11.50  6.941  6.865
+  21       N   2.000  4.838  4.838 -11.50  7.672  7.555
+  22       N   2.000  10.11  9.396 -11.96  7.452  7.335
+  23       N   2.000  3.953  3.953 -11.96  6.985  6.869
+  24       N   2.000  4.699  4.706 -11.96  7.124  7.007
+  25       N   2.000  4.599  4.605 -11.96  6.508  6.724
+  
+ Warning: Newton algorithm did not converge in           25  iterations.
+  
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.025       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.010 -0.655 -15.66 -2.138 -3.635
+   2       N   2.000  3.362  9.306 -15.69 -1.780  0.295
+   3       N   2.000  3.078  6.691 -15.94 -1.494 -1.337
+   4       N   2.000  4.125  8.828 -15.29 -0.273  0.623
+   5       N   2.000  8.008  8.435 -14.80  2.192  2.606
+   6       N   2.000  8.248  10.90 -13.15  3.421  3.075
+   7       N   2.000  8.236  11.24 -12.68  4.396  5.610
+   8       N   2.000  10.18  11.38 -11.39  7.385  7.327
+   9       N   2.000  9.511  11.38 -11.50  7.321  7.326
+  10       N   2.000  8.883  11.38 -11.72  6.922  6.851
+  11       N   2.000  7.389  11.38 -11.95  7.304  7.308
+  12       N   2.000  9.108  11.13 -11.95  6.712  6.775
+  13       N   2.000  7.648  9.425 -12.09  7.377  7.299
+  14       N   2.000  8.008  10.09 -11.34  7.599  7.522
+  15       N   2.000  6.982  7.239 -12.25  7.370  7.341
+  16       N   2.000  9.340  10.50 -12.37  6.989  6.922
+  17       N   2.000  10.43  9.957 -12.37  7.950  7.839
+  18       N   2.000  9.465  7.919 -10.80  7.413  7.304
+  19       N   2.000  4.615  7.174 -12.37  7.263  7.214
+  20       N   2.000  8.157  8.269 -12.23  6.880  6.777
+  21       N   2.000  4.550  4.292 -12.13  6.422  6.381
+  22       N   2.000  8.582  4.179 -12.28  6.574  6.504
+  23       N   2.000  6.925  4.195 -12.20  6.769  6.984
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.0125      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.016 -0.655 -16.17 -2.869 -4.669
+   2       N   2.000  1.732  5.780 -16.62 -2.695 -4.300
+   3       N   2.000  3.905  9.689 -15.31 -0.882  0.936
+   4       N   2.000  5.474  8.595 -15.45 -0.583  2.199
+   5       N   2.000  8.330  9.617 -14.57  1.346  1.871
+   6       N   2.000  6.907  9.386 -14.06  1.766  1.954
+   7       N   2.000  7.873  10.86 -13.14  3.409  3.615
+   8       N   2.000  8.606  10.38 -12.93  3.741  4.160
+   9       N   2.000  10.87  10.55 -11.96  5.788  5.839
+  10       N   2.000  9.122  11.38 -10.75  7.389  7.587
+  11       N   2.000  7.120  11.38 -10.90  7.489  7.607
+  12       N   2.000  8.524  11.38 -10.90  7.378  7.520
+  13       N   2.000  6.403  9.306 -11.65  6.994  6.955
+  14       N   2.000  7.374  6.170 -11.96  6.585  6.537
+  15       N   2.000  8.220  8.586 -12.43  7.193  7.087
+  16       N   2.000  7.234  8.489 -12.12  6.739  6.631
+  17       N   2.000  6.083  6.065 -12.28  6.852  6.736
+  18       N   2.000  8.930  8.929 -12.28  7.585  7.469
+  19       N   2.000  8.230  8.140 -11.95  7.424  7.341
+  20       N   2.000  6.128  4.526 -11.95  7.601  7.517
+  21       N   2.000  5.931  5.775 -11.95  7.506  7.420
+  22       N   2.000  5.964  7.325 -11.95  7.108  7.021
+  23       N   2.000  5.510  4.321 -12.60  6.606  6.520
+  24       N   2.000  4.977  5.479 -12.60  6.707  6.622
+  25       N   2.000  4.954  4.850 -12.36  6.492  6.552
+  
+ Warning: Newton algorithm did not converge in           25  iterations.
+  
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V(  drain  ) = 0.00625     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.036 -0.655 -17.18 -3.752 -7.152
+   2       N   2.000  3.329  2.682 -17.28 -5.488 -6.732
+   3       N   2.000  3.897  8.310 -16.68 -3.652 -1.377
+   4       N   2.000  6.366  4.924 -15.76 -1.940 -1.569
+   5       N   2.000  7.834  6.129 -15.07  0.556 -2.322
+   6       N   2.000  7.059  7.240 -14.96  0.927 -1.995
+   7       N   2.000  8.992  7.594 -14.07  2.612  2.244
+   8       N   2.000  8.405  9.459 -13.08  3.390  3.566
+   9       N   2.000  6.582  9.832 -13.25  3.448  3.593
+  10       N   2.000  8.493  10.93 -13.47  4.117  4.242
+  11       N   2.000  9.494  11.38 -12.45  5.835  5.757
+  12       N   2.000  10.39  11.38 -12.57  7.029  6.928
+  13       N   2.000  10.49  11.38 -12.73  7.185  7.093
+  14       N   2.000  8.964  10.75 -11.89  7.227  7.141
+  15       N   2.000  6.411  10.78 -12.20  7.165  7.081
+  16       N   2.000  6.568  11.38 -12.37  7.136  7.052
+  17       N   2.000  7.058  10.18 -12.67  7.236  7.184
+  18       N   2.000  6.068  9.976 -13.09  7.050  6.971
+  19       N   2.000  5.472  10.08 -12.84  6.889  6.838
+  20       N   2.000  4.591  3.703 -12.97  7.242  7.165
+  21       N   2.000  3.939  3.939 -12.86  7.720  7.630
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Bias step cut back more than 3
+times.  Cannot trap.
+ 
+ATLAS> log off
+ATLAS> save outf=04_min.str
+
+MASTER format file written to 04_min.str at Wed Dec 23 15:28:43 2026
+
+ATLAS> quit

@@ -1,0 +1,17 @@
+# 05_gate | 40 nm wire | VGS=0 unless swept
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print bbt.std
+
+method newton trap maxtrap=8
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05 vstep=0.05 vfinal=1 name=drain
+solve vgate=0.025 vstep=0.025 vfinal=0.5 name=gate
+log outf=05_gate.log
+solve vgate=0.5 vstep=-0.025 vfinal=-0.5 name=gate
+log off
+save outf=05_gate.str
+quit

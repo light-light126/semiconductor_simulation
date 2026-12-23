@@ -1,0 +1,8 @@
+# TPCS version: 6
+select 1
+xygraph yaxis scale linear
+xygraph xaxis "Drain Voltage" linear
+xygraph yaxis none
+xygraph yaxis "Drain Current" linear
+range xaxis 2.535, 2.58 increment 0.005,5
+range yaxis 9e-7, 1.04e-6 increment 2e-8,4

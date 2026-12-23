@@ -1,0 +1,15 @@
+# 03_qfl | 40 nm wire | VGS=0 unless swept
+go atlas
+mesh infile=../GAA_Halo/xj_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn temp=300 print 
+impact selb gradqfl
+method newton trap maxtrap=8
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+log outf=03_qfl.log
+solve vdrain=0.05 vstep=0.1 vfinal=8.05 name=drain cname=drain compl=1e-6
+log off
+save outf=03_qfl.str
+quit

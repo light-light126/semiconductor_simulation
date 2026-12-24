@@ -1,0 +1,79 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="xaWRz26ITTWi1SBtm9RU">
+    <mxGraphModel dx="845" dy="609" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-16" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="N0Xq0InYq3nXPEQV4oe5-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="使用P型硅衬底" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-17" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="N0Xq0InYq3nXPEQV4oe5-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="刻蚀形成硅柱" vertex="1">
+          <mxGeometry height="60" width="120" x="260" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-18" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="N0Xq0InYq3nXPEQV4oe5-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="栅氧化层及&lt;div&gt;多晶硅沉积&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="440" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-19" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="N0Xq0InYq3nXPEQV4oe5-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="漏极离子注入及退火" vertex="1">
+          <mxGeometry height="60" width="120" x="620" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-20" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="N0Xq0InYq3nXPEQV4oe5-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="环绕栅刻蚀及&lt;div&gt;绝缘层填充&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="620" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-21" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="N0Xq0InYq3nXPEQV4oe5-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="源端Halo区&lt;div&gt;硼离子注入&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="440" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-22" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="N0Xq0InYq3nXPEQV4oe5-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="源区砷离子注入&lt;div&gt;及退火&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="260" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-24" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="N0Xq0InYq3nXPEQV4oe5-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="接触窗口的&lt;div&gt;氧化层刻蚀&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-25" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="N0Xq0InYq3nXPEQV4oe5-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="表面沉积氧化层&lt;div&gt;做隔离层&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-26" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="N0Xq0InYq3nXPEQV4oe5-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="在900-1100℃&lt;div&gt;下快速退火&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="260" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-27" edge="1" parent="1" source="N0Xq0InYq3nXPEQV4oe5-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="N0Xq0InYq3nXPEQV4oe5-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="对电极区域刻蚀蛀孔" vertex="1">
+          <mxGeometry height="60" width="120" x="440" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="N0Xq0InYq3nXPEQV4oe5-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="沉积金属制作&lt;div&gt;源漏栅电极&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="620" y="470" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

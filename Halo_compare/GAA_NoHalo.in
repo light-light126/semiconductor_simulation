@@ -1,0 +1,136 @@
+# NoHalo matched comparison
+go athena
+line x loc=0.000 spac=0.0015
+line x loc=0.008 spac=0.0007
+line x loc=0.009 spac=0.001
+line x loc=0.018 spac=0.0015
+line x loc=0.045 spac=0.003
+line x loc=0.080 spac=0.004
+line y loc=0.000 spac=0.001
+line y loc=0.020 spac=0.001
+line y loc=0.040 spac=0.002
+line y loc=0.060 spac=0.0008
+line y loc=0.061 spac=0.001
+line y loc=0.062 spac=0.001
+line y loc=0.073 spac=0.0015
+line y loc=0.100 spac=0.004
+line y loc=0.180 spac=0.014
+init silicon orientation=100 c.boron=1e16 two.d
+etch silicon start x=0.009 y=-0.01
+etch continue x=0.009 y=0.0618
+etch continue x=0.10 y=0.0618
+etch done x=0.10 y=-0.01
+structure outfile=nh_01_pillar.str
+deposit oxide thick=0.002 div=2
+deposit poly thick=0.008 div=4 c.phos=1e20
+etch poly right p1.x=0.018
+structure outfile=nh_02_poly.str
+deposit photoresist thick=0.035 div=3
+etch photoresist right p1.x=0.018
+implant arsenic dose=1e15 energy=10 tilt=0 rotation=0 gauss
+strip photoresist
+method fermi compress
+diffuse time=0.1 temp=1000 nitrogen
+structure outfile=nh_03_drain.str
+etch poly above p1.y=0.0198
+deposit oxide thick=0.075 div=12
+etch oxide above p1.y=-0.002
+structure outfile=nh_04_gate.str
+# No source Halo. Substrate boron and source As retained.
+implant arsenic dose=1e15 energy=4 tilt=0 rotation=0 pearson
+diffuse time=0.025 temp=950 nitrogen
+structure outfile=nh_05_source.str
+deposit oxide thick=0.008 div=2
+etch oxide above p1.y=0.000
+etch oxide right p1.x=0.045
+deposit aluminum thick=0.006 div=2
+etch aluminum start x=0.007 y=-0.05
+etch continue x=0.007 y=0.080
+etch continue x=0.055 y=0.080
+etch done x=0.055 y=-0.05
+electrode name=source x=0.003
+electrode name=gate x=0.014 y=0.035
+electrode name=drain x=0.065
+structure outfile=nh_06_process.str
+go atlas
+mesh infile=nh_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn print
+method newton trap
+output e.field con.band val.band
+solve init
+save outf=nh_08_eq.str
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+log outf=nh_idvg.log
+solve vgate=0 vstep=0.025 vfinal=1 name=gate
+log off
+save outf=nh_09_on.str
+extract init infile="nh_idvg.log"
+extract name="Vth_lin_V" (xintercept(maxslope(curve(v."gate",abs(i."drain")))) - 0.025)
+extract name="Ioff_50mV_A" y.val from curve(v."gate",abs(i."drain")) where x.val=0.0
+extract name="Ion_50mV_A" y.val from curve(v."gate",abs(i."drain")) where x.val=1.0
+extract name="gm_max_S" slope(maxslope(curve(v."gate",abs(i."drain"))))
+extract name="ratio_50mV" ($"Ion_50mV_A"/$"Ioff_50mV_A")
+solve prev vdrain=0.045
+solve vdrain=0.035
+solve vdrain=0.020
+solve vdrain=0.010
+log outf=nh_idvd.log
+solve vdrain=0 vstep=0.025 vfinal=1 name=drain
+log off
+save outf=nh_10_high.str
+extract init infile="nh_idvd.log"
+extract name="Id_1V_1V_A" y.val from curve(v."drain",abs(i."drain")) where x.val=1.0
+# Same structure and ATLAS parameters as nh_idvg.log. Ramp Vd at zero Vg.
+go atlas
+mesh infile=nh_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn print
+method newton trap
+output e.field con.band val.band
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+solve vdrain=0.10 vstep=0.05 vfinal=1.0 name=drain
+log outf=nh_idvg_1V.log
+solve vgate=0 vstep=0.025 vfinal=1 name=gate
+log off
+
+# Same structure and ATLAS parameters as nh_idvg.log. Ramp Vd at zero Vg.
+go atlas
+mesh infile=nh_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn print
+method newton trap
+output e.field con.band val.band
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+
+log outf=nh_cv_005V_1MHz.log
+solve vgate=0 vstep=0.025 vfinal=1 name=gate ac freq=1e6
+log off
+
+# Same structure and ATLAS parameters as nh_idvg.log. Ramp Vd at zero Vg.
+go atlas
+mesh infile=nh_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn print
+method newton trap
+output e.field con.band val.band
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+solve vdrain=0.10 vstep=0.05 vfinal=1.0 name=drain
+log outf=nh_cv_1V_1MHz.log
+solve vgate=0 vstep=0.025 vfinal=1 name=gate ac freq=1e6
+log off
+log outf=nh_cf_1V.log
+solve vgate=1 ac freq=1e6 fstep=1.2589254 mult.f nfsteps=70
+log off
+quit

@@ -1,0 +1,19 @@
+go atlas
+mesh infile=ref_06_process.str cylindrical
+contact name=gate workfun=4.55
+models conmob fldmob srh fermi bgn print
+method newton trap
+output e.field con.band val.band
+solve init
+solve vdrain=0.01
+solve vdrain=0.025
+solve vdrain=0.05
+solve vdrain=0.1 vstep=0.05 vfinal=0.5 name=drain
+solve vgate=0.1 vstep=0.05 vfinal=0.35 name=gate
+log outf=half.log
+solve vgate=0.375
+save outf=half375.str
+solve vgate=0.4
+save outf=half400.str
+log off
+quit

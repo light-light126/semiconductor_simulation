@@ -1,0 +1,22 @@
+v ATLAS
+# This file was created by ATLAS version 5.32.1.R on Thu Dec 24 09:00:34 2026.
+#SSF 2.0 generic
+##############################################################################
+#                    Copyright (c) 1984 - 2021                               #
+#                    Silvaco Inc. All rights reserved                        #
+#                                                                            #
+# This file format and the following Key are copyright Silvaco Inc.          #
+# You may not use, this format or key without reproducing this message in    #
+# full and obtaining express written permission from Silvaco Inc.            #
+#                                                                            #
+# To obtain such permission please contact: Silvaco Inc.                     #
+#                                           support@silvaco.com              #
+#                                                                            #
+# KEY=SVC86hn7562asdx                       PROD=345                         #
+##############################################################################
+y 3 700 711 15
+z 0.008 0.002 300
+f 3 "source" "gate" "drain" 
+p 9 2 601 20 3 602 21 4 603 22 
+d 0.000000000e+000 0.000000000e+000 -7.245715622e-009 3.750000000e-001 3.750000000e-001 0.000000000e+000 5.000000000e-001 5.000000000e-001 7.245715612e-009 
+d 0.000000000e+000 0.000000000e+000 -1.720909879e-008 4.000000000e-001 4.000000000e-001 0.000000000e+000 5.000000000e-001 5.000000000e-001 1.720909877e-008 
